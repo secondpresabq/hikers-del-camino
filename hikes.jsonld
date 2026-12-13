@@ -510,7 +510,7 @@
       },
       "bibleVerse": [],
       "prayer": null,
-      "schema:name": "Copper Road",
+      "schema:name": "Copper Ave for Sandia Foothills",
       "schema:location": {
         "@type": "schema:Place",
         "schema:name": "Copper Trailhead parking lot",
@@ -757,6 +757,54 @@
       ],
       "date": "2027-06-12",
       "startTime": "09:00:00"
+    },
+    {
+      "@id": "#hike-011",
+      "@type": "schema:Event",
+      "hikeCode": "GT",
+      "afterward": null,
+      "directions": {
+        "en": "Meet at Mt. Taylor Coffee Company in Grants, New Mexico.",
+        "es": "Nos reuniremos en Mt. Taylor Coffee Company, en Grants, Nuevo México."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "Gooseberry Springs Trail @ Mt. Taylor",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Mt. Taylor Coffee Company",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:addressLocality": "Grants",
+          "schema:addressRegion": "NM",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.15518658488037,
+          "schema:longitude": -107.84539815922156
+        }
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 6.3,
+          "elevationGainFeet": 2000,
+          "estimatedDuration": "PT5H",
+          "difficulty": {
+            "en": "Hard",
+            "es": "Difícil"
+          },
+          "routeDescription": {
+            "en": "Hike up Mount Taylor via Gooseberry Springs Trail. The route covers 6.3 miles with about 2,000 feet of elevation gain. Allow about 5 hours on foot. Listed on AllTrails as “Mount Taylor via Gooseberry Trail.”",
+            "es": "Subida al monte Taylor por Gooseberry Springs Trail. El recorrido es de 6.3 millas, con unos 2,000 pies de desnivel positivo. Calcule unas 5 horas a pie. En AllTrails aparece como «Mount Taylor via Gooseberry Trail»."
+          }
+        }
+      ],
+      "date": "2027-07-10",
+      "startTime": "10:00:00"
     }
   ]
 }
