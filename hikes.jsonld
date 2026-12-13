@@ -701,6 +701,62 @@
       ],
       "date": "2027-05-22",
       "startTime": "09:00:00"
+    },
+    {
+      "@id": "#hike-010",
+      "@type": "schema:Event",
+      "hikeCode": "CO",
+      "afterward": {
+        "en": "Optional lunch after the hike at Hannah and Nate’s (4512 Corrales Road, closes at 2:00 PM) or Ex Novo Corrales Brewery and Taproom.",
+        "es": "Almuerzo opcional después de la caminata en Hannah and Nate’s (4512 Corrales Road, cierra a las 2:00 p. m.) o en Ex Novo Corrales Brewery and Taproom."
+      },
+      "directions": {
+        "en": "From downtown Albuquerque, take I-25 north to Alameda Boulevard. Head west on Alameda, turn right onto Corrales Road, then left onto Jones Road. Park at the Corrales Recreation Center.",
+        "es": "Desde el centro de Albuquerque, tome la I-25 hacia el norte hasta Alameda Boulevard. Siga hacia el oeste por Alameda, dé vuelta a la derecha en Corrales Road y luego a la izquierda en Jones Road. Estaciónese en el Centro Recreativo de Corrales."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "Corrales Acequias Walk",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Corrales Recreation Center parking lot",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "Jones Road",
+          "schema:addressLocality": "Corrales",
+          "schema:addressRegion": "NM",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.221555625485784,
+          "schema:longitude": -106.6213141634384
+        }
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 3,
+          "elevationGainFeet": 3,
+          "estimatedDuration": "PT2H",
+          "difficulty": {
+            "en": "Easy",
+            "es": "Fácil"
+          },
+          "shade": {
+            "en": "Mostly shaded",
+            "es": "Mayormente con sombra"
+          },
+          "routeDescription": {
+            "en": "A mostly shaded, 3-mile out-and-back along the Corrales acequias. Allow about 2 hours on foot. Shorter walks are available.",
+            "es": "Recorrido de ida y vuelta de 3 millas por las acequias de Corrales, con sombra en la mayor parte del trayecto. Calcule unas 2 horas a pie. Hay opciones más cortas."
+          }
+        }
+      ],
+      "date": "2027-06-12",
+      "startTime": "09:00:00"
     }
   ]
 }
