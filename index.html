@@ -1759,92 +1759,42 @@
         {
           "@id": "#hike-005",
           "@type": "schema:Event",
-          "hikeCode": "AA",
-          "afterward": null,
+          "hikeCode": "CS",
+          "afterward": {
+            "en": "Lunch at the Flynns’ after the hike, 3 Pinon Place, Sandia Park, NM 87047.",
+            "es": "Almuerzo en casa de la familia Flynn después de la caminata, en 3 Pinon Place, Sandia Park, NM 87047."
+          },
           "directions": {
-            "en": "Take I-40 East to Tijeras, then NM-14 North",
-            "es": "Tome la I-40 hacia el este hasta Tijeras y luego la NM-14 hacia el norte"
+            "en": "Meet at the Carlito Spring trailhead parking lot.",
+            "es": "Nos reuniremos en el estacionamiento del inicio del sendero Carlito Spring."
           },
-          "bibleVerse": [
-            {
-              "@type": "hike:BibleGatewayLink",
-              "language": "en",
-              "reference": "John 1:1-4",
-              "verseUrl": "https://www.biblegateway.com/passage/?search=John%201%3A1-4&version=NASB"
-            },
-            {
-              "@type": "hike:BibleGatewayLink",
-              "language": "es",
-              "reference": "Juan 1:1-4",
-              "verseUrl": "https://www.biblegateway.com/passage/?search=John%201%3A1-4&version=RVR1995"
-            }
-          ],
-          "prayer": {
-            "en": "Thank you, Lord. Amen.",
-            "es": "Gracias a Dios. Amén."
-          },
-          "schema:name": "Guitierrez Canyon Trail",
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Carlito Spring",
           "schema:location": {
             "@type": "schema:Place",
-            "schema:name": "Cabra Coffee",
-            "schema:address": {
-              "@type": "schema:PostalAddress",
-              "schema:streetAddress": "12216 NM-14 N",
-              "schema:addressLocality": "Cedar Crest",
-              "schema:addressRegion": "NM",
-              "schema:postalCode": "87008",
-              "schema:addressCountry": "US"
-            },
+            "schema:name": "Carlito Spring trailhead parking",
             "schema:geo": {
               "@type": "schema:GeoCoordinates",
-              "schema:latitude": 35.12902,
-              "schema:longitude": -106.3661
-            },
-            "placeUrl": "https://cabracoffee.com"
+              "schema:latitude": 35.08480879523534,
+              "schema:longitude": -106.39523511522935
+            }
           },
           "routeOptions": [
             {
               "@type": "hike:HikeOption",
-              "optionType": "shorter",
-              "schema:name": "Shorter hike",
-              "distanceMiles": 2,
-              "elevationGainFeet": 500,
-              "shade": {
-                "en": "Mostly shaded",
-                "es": "Mayormente con sombra"
-              },
-              "estimatedDuration": "PT1H30M",
-              "difficulty": {
-                "en": "Kinda Moderate",
-                "es": "Más o menos moderada"
-              },
-              "routeDescription": {
-                "en": "Up to the ridge and back.",
-                "es": "Hasta la cresta y de regreso."
-              }
-            },
-            {
-              "@type": "hike:HikeOption",
               "optionType": "longer",
               "schema:name": "Longer hike",
-              "distanceMiles": 5.5,
-              "elevationGainFeet": 800,
-              "shade": {
-                "en": "Mostly shaded",
-                "es": "Mayormente con sombra"
-              },
-              "estimatedDuration": "PT3H",
-              "difficulty": {
-                "en": "Kinda hard",
-                "es": "Algo difícil"
-              },
+              "distanceMiles": 1.8,
+              "elevationGainFeet": 291,
+              "estimatedDuration": "PT1H",
               "routeDescription": {
-                "en": "Figure eight hike up to the ridge, across the open space, down rocky wagon trail.",
-                "es": "Ruta en forma de ocho hasta la cresta, a través del espacio abierto y de regreso por el sendero rocoso para carretas."
+                "en": "Hike at Carlito Spring. The route covers 1.8 miles with 291 feet of elevation gain. Allow about one hour.",
+                "es": "Caminata en Carlito Spring. El recorrido es de 1.8 millas, con 291 pies de desnivel positivo. Calcule alrededor de una hora."
               }
             }
           ],
-          "date": "2027-04-17",
+          "date": "2027-04-24",
           "startTime": "10:30:00"
         }
       ]
@@ -2673,9 +2623,16 @@
       occurrenceDisplay.setAttribute("aria-expanded", "false");
     };
 
-    const openDialog = () => {
+    const linkedHikeIndex = () => {
+      const recordId = new URLSearchParams(window.location.search).get("hike");
+      if (!recordId) return -1;
+      const id = recordId.startsWith("#") ? recordId : `#${recordId}`;
+      return hikes.findIndex((hike) => hike["@id"] === recordId || hike["@id"] === id);
+    };
+
+    const openDialog = (index = initialHikeIndex()) => {
       if (hikes.length) {
-        currentHikeIndex = initialHikeIndex();
+        currentHikeIndex = index;
         renderHike(currentHikeIndex);
       }
       hikeDialog.showModal();
@@ -2697,7 +2654,7 @@
       reflectionDialog.close();
     };
 
-    infoButton.addEventListener("click", openDialog);
+    infoButton.addEventListener("click", () => openDialog());
     closeButton.addEventListener("click", closeDialog);
     reflectionButton.addEventListener("click", openReflection);
     reflectionCloseButton.addEventListener("click", closeReflection);
@@ -2779,6 +2736,9 @@
       reflectionButton.setAttribute("aria-expanded", "false");
       reflectionButton.focus();
     });
+
+    const linkedIndex = linkedHikeIndex();
+    if (linkedIndex >= 0) openDialog(linkedIndex);
   </script>
 </body>
 </html>
