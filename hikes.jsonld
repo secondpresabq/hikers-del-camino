@@ -15,6 +15,10 @@
       "@id": "hike:hikeCode",
       "@type": "xsd:string"
     },
+    "carpool": {
+      "@id": "hike:carpool",
+      "@type": "xsd:boolean"
+    },
     "afterward": {
       "@id": "hike:afterward",
       "@container": "@language"
@@ -822,6 +826,7 @@
       "@id": "#hike-012",
       "@type": "schema:Event",
       "hikeCode": "MC",
+      "carpool": true,
       "afterward": {
         "en": "Lunch after the hike at Roots Farm Cafe, 11784 NM-337, Tijeras, NM 87059.",
         "es": "Después de la caminata, almorzaremos en Roots Farm Cafe, 11784 NM-337, Tijeras, NM 87059."

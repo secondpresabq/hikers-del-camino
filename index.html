@@ -404,9 +404,19 @@
       box-shadow: 0 0.6rem 1.8rem rgba(66, 77, 66, 0.1);
     }
 
-    .sunday-label {
+    .hike-tags {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      max-width: 100%;
+    }
+
+    .hike-tag {
       display: inline-block;
-      width: fit-content;
+      max-width: 100%;
+      text-align: center;
+      overflow-wrap: anywhere;
       padding: 0.2em 0.45em;
       background: #000;
       color: #fff;
@@ -416,9 +426,32 @@
       text-transform: uppercase;
     }
 
-    .hike-list-row .sunday-label { align-self: center; margin-inline-start: auto; }
-    .hike-list-row > .sunday-label { grid-column: 1 / -1; }
-    .next-hike-line .sunday-label { margin-block-start: 0.25rem; }
+    .hike-tag--carpool { background: #8b4720; }
+    .hike-list-row .location-actions:has(.hike-tags) {
+      display: grid;
+      grid-template-columns: 5rem minmax(0, 1fr);
+      column-gap: 0.4rem;
+    }
+    .hike-list-row .map-chooser:has(+ .hike-tags) {
+      grid-area: 1 / 1 / 2 / -1;
+      min-width: 0;
+    }
+    .hike-list-row .map-chooser:has(+ .hike-tags) summary {
+      width: 5rem;
+      padding-inline: 0.25rem;
+    }
+    .hike-list-row .map-chooser + .hike-tags {
+      grid-area: 1 / 2;
+      align-self: start;
+    }
+    .hike-list-row .hike-tags {
+      align-items: flex-end;
+      margin-inline-start: auto;
+      min-height: 44px;
+      justify-content: center;
+    }
+    .hike-list-row > .hike-tags { grid-column: 1 / -1; }
+    .next-hike-line .hike-tags { margin-block-start: 0.25rem; }
 
     .hike-occurrence-wrap {
       position: relative;
@@ -1055,6 +1088,16 @@
       }
     }
 
+    @media (max-width: 36rem) {
+      .hike-dialog .dialog-header:has(.hike-tags) {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .hike-dialog .dialog-header:has(.hike-tags) .hike-occurrence-wrap {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+
     @media (max-width: 24rem) {
       .hike-dialog .dialog-header {
         grid-template-areas:
@@ -1273,6 +1316,10 @@
         "hikeCode": {
           "@id": "hike:hikeCode",
           "@type": "xsd:string"
+        },
+        "carpool": {
+          "@id": "hike:carpool",
+          "@type": "xsd:boolean"
         },
         "afterward": {
           "@id": "hike:afterward",
@@ -2081,6 +2128,7 @@
           "@id": "#hike-012",
           "@type": "schema:Event",
           "hikeCode": "MC",
+          "carpool": true,
           "afterward": {
             "en": "Lunch after the hike at Roots Farm Cafe, 11784 NM-337, Tijeras, NM 87059.",
             "es": "Después de la caminata, almorzaremos en Roots Farm Cafe, 11784 NM-337, Tijeras, NM 87059."
@@ -2505,12 +2553,22 @@
         .find((candidate) => typeof candidate === "string" && candidate.trim()) || "";
     };
 
-    const createSundayLabel = (date) => {
-      if (new Date(`${date}T00:00:00Z`).getUTCDay() !== 0) return null;
-      const label = document.createElement("span");
-      label.className = "sunday-label";
-      label.textContent = currentLanguage === "es" ? "Domingo" : "Sunday";
-      return label;
+    const createHikeTags = (hike) => {
+      const sunday = new Date(`${hike.date}T00:00:00Z`).getUTCDay() === 0;
+      const carpool = hike.carpool === true;
+      if (!sunday && !carpool) return null;
+
+      const tags = document.createElement("span");
+      tags.className = "hike-tags";
+      const addTag = (type, english, spanish) => {
+        const tag = document.createElement("span");
+        tag.className = `hike-tag hike-tag--${type}`;
+        tag.textContent = currentLanguage === "es" ? spanish : english;
+        tags.append(tag);
+      };
+      if (sunday) addTag("sunday", "Sunday", "Domingo");
+      if (carpool) addTag("carpool", "Carpool", "Compartir carro");
+      return tags;
     };
 
     const formatDate = (value) => {
@@ -2660,7 +2718,7 @@
       return button;
     };
 
-    const createLocation = (location, { compact = false, sundayLabel = null } = {}) => {
+    const createLocation = (location, { compact = false, hikeTags = null } = {}) => {
       const section = document.createElement("section");
       section.className = "hike-location";
       const locationName = localizedText(location["schema:name"]) || translate("meetingPoint");
@@ -2749,7 +2807,7 @@
         if (placeUrl) {
           actions.append(createLocationLink(translate("locationDetails"), placeUrl, { newTab: true }));
         }
-        if (sundayLabel) actions.append(sundayLabel);
+        if (hikeTags) actions.append(hikeTags);
         section.append(actions);
       }
 
@@ -3017,9 +3075,9 @@
       const time = nextHikeLine.querySelector("time");
       time.dateTime = `${hike.date}T${hike.startTime}`;
       time.textContent = `${date} · ${formatTime(hike.startTime)}`;
-      nextHikeLine.querySelector(".sunday-label")?.remove();
-      const sundayLabel = createSundayLabel(hike.date);
-      if (sundayLabel) nextHikeLine.append(sundayLabel);
+      nextHikeLine.querySelector(".hike-tags")?.remove();
+      const hikeTags = createHikeTags(hike);
+      if (hikeTags) nextHikeLine.append(hikeTags);
     };
 
     const hikeStatus = (index) => {
@@ -3155,9 +3213,9 @@
         wordLine.textContent = word;
         return wordLine;
       });
-      occurrenceWrap.querySelector(".sunday-label")?.remove();
-      const sundayLabel = createSundayLabel(hike.date);
-      if (sundayLabel) occurrenceWrap.prepend(sundayLabel);
+      occurrenceWrap.querySelector(".hike-tags")?.remove();
+      const hikeTags = createHikeTags(hike);
+      if (hikeTags) occurrenceWrap.prepend(hikeTags);
       occurrenceDisplay.replaceChildren(...occurrenceWords);
       occurrenceDisplay.setAttribute("aria-label", occurrenceLabel);
 
@@ -3345,11 +3403,11 @@
         controls.className = "hike-list-controls";
         item.append(title, controls, time);
         controls.append(createHikeShare(hike, item, { iconOnly: true }), details);
-        const sundayLabel = createSundayLabel(hike.date);
+        const hikeTags = createHikeTags(hike);
         if (hike["schema:location"]) {
-          item.append(createLocation(hike["schema:location"], { compact: true, sundayLabel }));
-        } else if (sundayLabel) {
-          item.append(sundayLabel);
+          item.append(createLocation(hike["schema:location"], { compact: true, hikeTags }));
+        } else if (hikeTags) {
+          item.append(hikeTags);
         }
         list.append(item);
       });
