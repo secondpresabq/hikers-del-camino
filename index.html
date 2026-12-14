@@ -68,6 +68,7 @@
     }
 
     .info-trigger,
+    .next-hike-line,
     .reflection-trigger,
     .language-switch {
       position: absolute;
@@ -107,18 +108,14 @@
     .info-trigger { position: static; }
 
     .next-hike-line {
-      display: block;
-      min-height: 2.75rem;
-      max-width: 100%;
-      padding: 0.25rem 0.4rem;
-      border: 0;
-      background: transparent;
-      color: #253129;
-      font: 650 0.875rem/1.4 system-ui, sans-serif;
-      text-align: left;
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-      cursor: pointer;
+      position: static;
+      margin-top: 12px;
+      align-content: center;
+      gap: 0.15rem;
+      padding: 0.25rem;
+      font-size: 0.75rem;
+      line-height: 1.15;
+      letter-spacing: 0;
     }
 
     .next-hike-line[hidden] { display: none; }
@@ -159,12 +156,14 @@
     }
 
     .info-trigger:hover,
+    .next-hike-line:hover,
     .reflection-trigger:hover,
     .language-switch:hover {
       background: rgba(66, 77, 66, 0.96);
     }
 
     .info-trigger:focus-visible,
+    .next-hike-line:focus-visible,
     .reflection-trigger:focus-visible,
     .language-option:focus-visible,
     .dialog-close:focus-visible,
@@ -1093,7 +1092,10 @@
       aria-expanded="false"
     >Hikes</button>
       <button class="next-hike-line" id="next-hike-line" type="button"
-        aria-haspopup="dialog" aria-controls="hike-info" hidden></button>
+        aria-haspopup="dialog" aria-controls="hike-info" hidden>
+        <span></span>
+        <span></span>
+      </button>
     </div>
     <button
       class="reflection-trigger"
@@ -2806,12 +2808,15 @@
       if (index === -1) return;
 
       const hike = hikes[index];
-      const date = new Intl.DateTimeFormat(currentLocale(), {
-        weekday: "short", month: "short", day: "numeric"
-      }).format(new Date(`${hike.date}T00:00:00`));
-      nextHikeLine.textContent = `${date} · ${formatTime(hike.startTime)}`;
-      const label = translate(hike.date === today ? "today" : "nextStatus");
-      nextHikeLine.setAttribute("aria-label", `${label} ${nextHikeLine.textContent}`);
+      const [year, month, day] = hike.date.split("-").map(Number);
+      const spanish = currentLanguage === "es";
+      const date = spanish ? `${day}/${month}/${year % 100}` : `${month}/${day}/${year % 100}`;
+      const time = formatTime(hike.startTime);
+      const label = hike.date === today ? (spanish ? "Hoy" : "Today")
+        : (spanish ? "Próxima caminata" : "Next hike");
+      nextHikeLine.children[0].textContent = label;
+      nextHikeLine.children[1].textContent = `${date} · ${time}`;
+      nextHikeLine.setAttribute("aria-label", `${label}, ${formatDate(hike.date)}, ${time}`);
     };
 
     const hikeStatus = (index) => {
