@@ -68,7 +68,6 @@
     }
 
     .info-trigger,
-    .next-hike-line,
     .reflection-trigger,
     .language-switch {
       position: absolute;
@@ -108,16 +107,13 @@
     .info-trigger { position: static; }
 
     .next-hike-line {
-      position: static;
-      margin-top: 12px;
-      align-content: center;
-      gap: 0.15rem;
-      padding: 0.25rem;
-      font-size: 0.75rem;
-      line-height: 1.15;
-      letter-spacing: 0;
+      margin: 12px 0 0;
+      color: #253129;
+      font: 650 0.875rem/1.4 system-ui, sans-serif;
     }
 
+    .next-hike-marker { margin-right: 0.3em; font-size: 0.65em; }
+    .next-hike-line time { display: block; color: #315F8C; }
     .next-hike-line[hidden] { display: none; }
     .reflection-trigger { right: max(1rem, env(safe-area-inset-right)); }
 
@@ -156,14 +152,12 @@
     }
 
     .info-trigger:hover,
-    .next-hike-line:hover,
     .reflection-trigger:hover,
     .language-switch:hover {
       background: rgba(66, 77, 66, 0.96);
     }
 
     .info-trigger:focus-visible,
-    .next-hike-line:focus-visible,
     .reflection-trigger:focus-visible,
     .language-option:focus-visible,
     .dialog-close:focus-visible,
@@ -1091,11 +1085,10 @@
       aria-controls="hike-info"
       aria-expanded="false"
     >Hikes</button>
-      <button class="next-hike-line" id="next-hike-line" type="button"
-        aria-haspopup="dialog" aria-controls="hike-info" hidden>
-        <span></span>
-        <span></span>
-      </button>
+      <p class="next-hike-line" id="next-hike-line" hidden>
+        <span class="next-hike-marker" aria-hidden="true">◆</span><span id="next-hike-invitation"></span>
+        <time></time>
+      </p>
     </div>
     <button
       class="reflection-trigger"
@@ -2808,15 +2801,14 @@
       if (index === -1) return;
 
       const hike = hikes[index];
-      const [year, month, day] = hike.date.split("-").map(Number);
-      const spanish = currentLanguage === "es";
-      const date = spanish ? `${day}/${month}/${year % 100}` : `${month}/${day}/${year % 100}`;
-      const time = formatTime(hike.startTime);
-      const label = hike.date === today ? (spanish ? "Hoy" : "Today")
-        : (spanish ? "Próxima caminata" : "Next hike");
-      nextHikeLine.children[0].textContent = label;
-      nextHikeLine.children[1].textContent = `${date} · ${time}`;
-      nextHikeLine.setAttribute("aria-label", `${label}, ${formatDate(hike.date)}, ${time}`);
+      const date = new Intl.DateTimeFormat(currentLocale(), {
+        month: "short", day: "numeric", year: "numeric"
+      }).format(new Date(`${hike.date}T00:00:00`));
+      document.getElementById("next-hike-invitation").textContent =
+        currentLanguage === "es" ? "Ven" : "Join";
+      const time = nextHikeLine.querySelector("time");
+      time.dateTime = `${hike.date}T${hike.startTime}`;
+      time.textContent = `${date} · ${formatTime(hike.startTime)}`;
     };
 
     const hikeStatus = (index) => {
@@ -3114,11 +3106,6 @@
     };
 
     infoButton.addEventListener("click", () => openDialog());
-    nextHikeLine.addEventListener("click", () => {
-      const index = upcomingHikeIndex();
-      updateNextHikeLine();
-      if (index !== -1) openDialog(index);
-    });
     window.addEventListener("focus", updateNextHikeLine);
     closeButton.addEventListener("click", closeDialog);
     reflectionButton.addEventListener("click", openReflection);
