@@ -92,12 +92,36 @@
       touch-action: manipulation;
     }
 
-    .info-trigger,
+    .hike-entry,
     .reflection-trigger {
       top: max(1rem, env(safe-area-inset-top));
     }
 
-    .info-trigger { left: max(1rem, env(safe-area-inset-left)); }
+    .hike-entry {
+      position: absolute;
+      z-index: 2;
+      left: max(1rem, env(safe-area-inset-left));
+      max-width: calc(100% - 2rem);
+    }
+
+    .info-trigger { position: static; }
+
+    .next-hike-line {
+      display: block;
+      min-height: 2.75rem;
+      max-width: 100%;
+      padding: 0.25rem 0.4rem;
+      border: 0;
+      background: transparent;
+      color: #253129;
+      font: 650 0.875rem/1.4 system-ui, sans-serif;
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+      cursor: pointer;
+    }
+
+    .next-hike-line[hidden] { display: none; }
     .reflection-trigger { right: max(1rem, env(safe-area-inset-right)); }
 
     .language-switch {
@@ -1059,6 +1083,7 @@
       decoding="async"
       fetchpriority="high"
     >
+    <div class="hike-entry">
     <button
       class="info-trigger"
       id="info-button"
@@ -1067,6 +1092,9 @@
       aria-controls="hike-info"
       aria-expanded="false"
     >Hikes</button>
+      <button class="next-hike-line" id="next-hike-line" type="button"
+        aria-haspopup="dialog" aria-controls="hike-info" hidden></button>
+    </div>
     <button
       class="reflection-trigger"
       id="reflection-button"
@@ -2212,6 +2240,7 @@
   <script>
     const APP_VERSION = "1.1.0";
     const infoButton = document.getElementById("info-button");
+    const nextHikeLine = document.getElementById("next-hike-line");
     const reflectionButton = document.getElementById("reflection-button");
     const hikeDialog = document.getElementById("hike-info");
     const reflectionDialog = document.getElementById("reflection-dialog");
@@ -2762,13 +2791,27 @@
       return `${year}-${month}-${day}`;
     };
 
-    const initialHikeIndex = () => {
-      const today = localDateKey(new Date());
-      const todayIndex = hikes.findIndex((hike) => hike.date === today);
-      if (todayIndex !== -1) return todayIndex;
+    const upcomingHikeIndex = (today = localDateKey(new Date())) =>
+      hikes.findIndex((hike) => hike.date >= today);
 
-      const nextIndex = hikes.findIndex((hike) => hike.date > today);
+    const initialHikeIndex = () => {
+      const nextIndex = upcomingHikeIndex();
       return nextIndex !== -1 ? nextIndex : Math.max(0, hikes.length - 1);
+    };
+
+    const updateNextHikeLine = () => {
+      const today = localDateKey(new Date());
+      const index = upcomingHikeIndex(today);
+      nextHikeLine.hidden = index === -1;
+      if (index === -1) return;
+
+      const hike = hikes[index];
+      const date = new Intl.DateTimeFormat(currentLocale(), {
+        weekday: "short", month: "short", day: "numeric"
+      }).format(new Date(`${hike.date}T00:00:00`));
+      nextHikeLine.textContent = `${date} · ${formatTime(hike.startTime)}`;
+      const label = translate(hike.date === today ? "today" : "nextStatus");
+      nextHikeLine.setAttribute("aria-label", `${label} ${nextHikeLine.textContent}`);
     };
 
     const hikeStatus = (index) => {
@@ -2970,6 +3013,7 @@
     const updateStaticInterface = () => {
       document.documentElement.lang = currentLanguage;
       infoButton.textContent = translate("hikes");
+      updateNextHikeLine();
       reflectionButton.textContent = translate("reflection");
       closeButton.textContent = translate("close");
       reflectionCloseButton.textContent = translate("close");
@@ -3008,6 +3052,7 @@
       if (!hikes.length) throw new Error("No hike records were found.");
       currentHikeIndex = initialHikeIndex();
       renderHike(currentHikeIndex);
+      updateNextHikeLine();
     } catch (error) {
       const message = document.createElement("p");
       message.className = "data-error";
@@ -3064,6 +3109,12 @@
     };
 
     infoButton.addEventListener("click", () => openDialog());
+    nextHikeLine.addEventListener("click", () => {
+      const index = upcomingHikeIndex();
+      updateNextHikeLine();
+      if (index !== -1) openDialog(index);
+    });
+    window.addEventListener("focus", updateNextHikeLine);
     closeButton.addEventListener("click", closeDialog);
     reflectionButton.addEventListener("click", openReflection);
     reflectionCloseButton.addEventListener("click", closeReflection);
