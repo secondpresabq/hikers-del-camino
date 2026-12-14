@@ -94,7 +94,7 @@
     }
 
     .hike-entry,
-    .reflection-trigger {
+    .list-trigger {
       top: max(1rem, env(safe-area-inset-top));
     }
 
@@ -116,16 +116,12 @@
     .next-hike-marker { margin-right: 0.3em; font-size: 0.65em; }
     .next-hike-line time { display: block; color: #315F8C; }
     .next-hike-line[hidden] { display: none; }
-    .landing-right {
-      position: absolute;
-      z-index: 2;
-      top: max(1rem, env(safe-area-inset-top));
+    .list-trigger,
+    .reflection-trigger {
       right: max(1rem, env(safe-area-inset-right));
-      display: grid;
-      gap: 0.75rem;
     }
 
-    .landing-right > button { position: static; }
+    .reflection-trigger { bottom: max(1rem, env(safe-area-inset-bottom)); }
     .list-trigger:hover { background: #414e41; }
     .list-trigger:focus-visible,
     .hike-list-info:focus-visible { outline: 3px solid #315f8c; outline-offset: 3px; }
@@ -1127,7 +1123,6 @@
         <time></time>
       </p>
     </div>
-    <div class="landing-right">
     <button class="list-trigger" id="list-button" type="button"
       aria-haspopup="dialog" aria-controls="hike-list-dialog" aria-expanded="false">List</button>
     <button
@@ -1138,7 +1133,6 @@
       aria-controls="reflection-dialog"
       aria-expanded="false"
     >Reflection</button>
-    </div>
 
     <div class="language-switch" id="language-switch" role="group" aria-label="Language / Idioma">
       <button class="language-option" id="language-en" type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
