@@ -15,6 +15,10 @@
       "@id": "hike:hikeCode",
       "@type": "xsd:string"
     },
+    "fartherAway": {
+      "@id": "hike:fartherAway",
+      "@type": "xsd:boolean"
+    },
     "carpool": {
       "@id": "hike:carpool",
       "@type": "xsd:boolean"
@@ -562,6 +566,7 @@
       "@id": "#hike-008",
       "@type": "schema:Event",
       "hikeCode": "WR",
+      "fartherAway": true,
       "afterward": null,
       "directions": {
         "en": "From Bernalillo, take US 550 northwest toward Cuba for about 20 miles. About two miles before San Ysidro, turn left onto Cabezon Road (CR 906). Keep left at the fork and follow Cabezon Road about 4.4 miles from US 550 to the main gravel parking lot for the White Ridge Bike Trails. The BLM lists no fee. The unpaved approach can become muddy or flood after rain.",
@@ -776,6 +781,7 @@
       "@id": "#hike-011",
       "@type": "schema:Event",
       "hikeCode": "GT",
+      "fartherAway": true,
       "afterward": null,
       "directions": {
         "en": "Meet at Mt. Taylor Coffee Company in Grants. Parking near the café is limited. From Grants, take NM-547 (Lobo Canyon Road) northeast and turn right onto the upper entrance to Forest Road 193 near the end of the pavement. Follow the unpaved road about 5 miles to the small parking lot on the right. The Gooseberry Springs trailhead is across the road.",

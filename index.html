@@ -427,6 +427,7 @@
     }
 
     .hike-tag--carpool { background: #8b4720; }
+    .hike-tag--farther-away { background: #a64b3c; color: #fff; }
     .hike-tag--meal { background: #d9ad57; color: #49351f; }
     .hike-list-row .location-actions:has(.hike-tags) {
       display: grid;
@@ -444,12 +445,19 @@
     }
     @media (max-width: 22rem) {
       .hike-list-row .location-actions:has(.hike-tags) {
-        --map-width: 6.5rem;
-        column-gap: 0.25rem;
+        --map-width: 6.25rem;
+        column-gap: 0.5rem;
       }
+      .hike-list-row .map-chooser:has(+ .hike-tags) summary {
+        padding-inline: 0.25rem;
+      }
+      .hike-list-row .hike-tag { padding-inline: 0.2em; }
     }
     .hike-list-row .map-chooser:has(+ .hike-tags > :nth-child(3)) summary {
       margin-block: 0.75rem;
+    }
+    .hike-list-row .map-chooser:has(+ .hike-tags > :nth-child(4)) summary {
+      margin-block: 1.4rem;
     }
     .hike-list-row .map-chooser + .hike-tags {
       grid-area: 1 / 2;
@@ -1333,6 +1341,10 @@
           "@id": "hike:hikeCode",
           "@type": "xsd:string"
         },
+        "fartherAway": {
+          "@id": "hike:fartherAway",
+          "@type": "xsd:boolean"
+        },
         "carpool": {
           "@id": "hike:carpool",
           "@type": "xsd:boolean"
@@ -1880,6 +1892,7 @@
           "@id": "#hike-008",
           "@type": "schema:Event",
           "hikeCode": "WR",
+          "fartherAway": true,
           "afterward": null,
           "directions": {
             "en": "From Bernalillo, take US 550 northwest toward Cuba for about 20 miles. About two miles before San Ysidro, turn left onto Cabezon Road (CR 906). Keep left at the fork and follow Cabezon Road about 4.4 miles from US 550 to the main gravel parking lot for the White Ridge Bike Trails. The BLM lists no fee. The unpaved approach can become muddy or flood after rain.",
@@ -2094,6 +2107,7 @@
           "@id": "#hike-011",
           "@type": "schema:Event",
           "hikeCode": "GT",
+          "fartherAway": true,
           "afterward": null,
           "directions": {
             "en": "Meet at Mt. Taylor Coffee Company in Grants. Parking near the café is limited. From Grants, take NM-547 (Lobo Canyon Road) northeast and turn right onto the upper entrance to Forest Road 193 near the end of the pavement. Follow the unpaved road about 5 miles to the small parking lot on the right. The Gooseberry Springs trailhead is across the road.",
@@ -2573,7 +2587,8 @@
       const sunday = new Date(`${hike.date}T00:00:00Z`).getUTCDay() === 0;
       const carpool = hike.carpool === true;
       const meal = Boolean(localizedText(hike.afterward).trim());
-      if (!sunday && !carpool && !meal) return null;
+      const fartherAway = hike.fartherAway === true;
+      if (!sunday && !carpool && !meal && !fartherAway) return null;
 
       const tags = document.createElement("span");
       tags.className = "hike-tags";
@@ -2585,6 +2600,7 @@
       };
       if (sunday) addTag("sunday", "Sunday", "Domingo");
       if (carpool) addTag("carpool", "Carpool", "Compartir carro");
+      if (fartherAway) addTag("farther-away", "Farther away", "Más lejos");
       if (meal) addTag("meal", "Meal", "Comida");
       return tags;
     };
