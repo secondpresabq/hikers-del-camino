@@ -2805,7 +2805,7 @@
         month: "short", day: "numeric", year: "numeric"
       }).format(new Date(`${hike.date}T00:00:00`));
       document.getElementById("next-hike-invitation").textContent =
-        currentLanguage === "es" ? "Ven" : "Join";
+        currentLanguage === "es" ? "Ven Próxima Vez" : "Join Next Time";
       const time = nextHikeLine.querySelector("time");
       time.dateTime = `${hike.date}T${hike.startTime}`;
       time.textContent = `${date} · ${formatTime(hike.startTime)}`;
