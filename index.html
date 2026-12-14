@@ -239,6 +239,28 @@
       font: 700 1.5rem system-ui, sans-serif;
       cursor: pointer;
     }
+    .hike-list-controls { display: flex; align-items: center; }
+    .hike-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.35rem;
+      border: 0;
+      border-radius: 0.4rem;
+      background: transparent;
+      color: #315f8c;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hike-share:focus-visible { outline: 3px solid #315f8c; outline-offset: 3px; }
+    .share-feedback { margin: 0; font-size: 0.875rem; }
+    .share-feedback:empty { margin: 0; height: 0; }
+    .share-message { box-sizing: border-box; width: 100%; min-height: 8rem; font: inherit; }
+    .hike-list-row > .share-feedback, .hike-list-row > .share-message { grid-column: 1 / -1; }
     .hike-list-empty { padding: 0 1rem; }
 
     .hike-dialog .dialog-header {
@@ -2566,6 +2588,78 @@
       return link;
     };
 
+    const hikeShareText = (hike) => {
+      const spanish = currentLanguage === "es";
+      const title = localizedText(hike["schema:name"]);
+      const place = hike["schema:location"];
+      const meetingName = localizedText(place?.["schema:name"]);
+      const geo = place?.["schema:geo"];
+      const latitude = geo?.["schema:latitude"];
+      const longitude = geo?.["schema:longitude"];
+      const link = new URL("https://hikersdelcamino.org/");
+      link.searchParams.set("hike", hike["@id"].replace(/^#/, ""));
+      const lines = [
+        spanish ? `¡Hikers del Camino! Aquí tienes los detalles de la caminata ${title}.`
+          : `Hikers del Camino! Here are details for the ${title} hike.`,
+        `${formatDate(hike.date)} · ${formatTime(hike.startTime)} ${spanish ? "hora de la Montaña" : "Mountain Time"}`
+      ];
+      if (meetingName) lines.push(spanish ? `Punto de reunión: ${meetingName}` : `Meet at ${meetingName}.`);
+      if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
+        const query = encodeURIComponent(`${latitude},${longitude}`);
+        lines.push(`${spanish ? "Mapa del punto de reunión" : "Meetup map"}: https://www.google.com/maps/search/?api=1&query=${query}`);
+      }
+      lines.push(`${spanish ? "Detalles de la caminata" : "Hike details"}: ${link.href}`);
+      return lines.join("\n");
+    };
+
+    const createHikeShare = (hike, container, { iconOnly = false } = {}) => {
+      const spanish = currentLanguage === "es";
+      const canShare = typeof navigator.share === "function";
+      const label = canShare ? (spanish ? "Compartir" : "Share")
+        : (spanish ? "Copiar detalles" : "Copy hike details");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "hike-share";
+      button.setAttribute("aria-label", `${label} — ${localizedText(hike["schema:name"])}`);
+      button.title = label;
+      button.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-3M12 16V2M8 6l4-4 4 4"/></svg>';
+      if (!iconOnly) button.append(label);
+
+      const feedback = document.createElement("p");
+      feedback.className = "share-feedback";
+      feedback.setAttribute("role", "status");
+      const manualCopy = document.createElement("textarea");
+      manualCopy.className = "share-message";
+      manualCopy.readOnly = true;
+      manualCopy.hidden = true;
+      manualCopy.setAttribute("aria-label", spanish ? "Mensaje para copiar" : "Message to copy");
+      container.append(feedback, manualCopy);
+
+      button.addEventListener("click", async () => {
+        feedback.textContent = "";
+        manualCopy.hidden = true;
+        const text = hikeShareText(hike);
+        if (canShare) {
+          try {
+            await navigator.share({ text });
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          feedback.textContent = spanish ? "Detalles copiados." : "Hike details copied.";
+        } catch {
+          manualCopy.value = text;
+          manualCopy.hidden = false;
+          manualCopy.focus();
+          manualCopy.select();
+        }
+      });
+      return button;
+    };
+
     const createLocation = (location, { compact = false, sundayLabel = null } = {}) => {
       const section = document.createElement("section");
       section.className = "hike-location";
@@ -3037,6 +3131,9 @@
       );
 
       const location = createLocation(hike["schema:location"]);
+      const share = createHikeShare(hike, location);
+      const locationActions = location.querySelector(".location-actions") ?? location;
+      locationActions.append(share);
       const directions = createDirections(hike.directions);
       const routeOptions = createRouteOptions(hike.routeOptions);
       const afterward = createAfterward(hike.afterward);
@@ -3244,7 +3341,10 @@
         const time = document.createElement("time");
         time.dateTime = `${hike.date}T${hike.startTime}`;
         time.textContent = `${formatDate(hike.date)} · ${formatTime(hike.startTime)}`;
-        item.append(title, details, time);
+        const controls = document.createElement("div");
+        controls.className = "hike-list-controls";
+        item.append(title, controls, time);
+        controls.append(createHikeShare(hike, item, { iconOnly: true }), details);
         const sundayLabel = createSundayLabel(hike.date);
         if (hike["schema:location"]) {
           item.append(createLocation(hike["schema:location"], { compact: true, sundayLabel }));
