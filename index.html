@@ -68,6 +68,7 @@
     }
 
     .info-trigger,
+    .list-trigger,
     .reflection-trigger,
     .language-switch {
       position: absolute;
@@ -115,7 +116,19 @@
     .next-hike-marker { margin-right: 0.3em; font-size: 0.65em; }
     .next-hike-line time { display: block; color: #315F8C; }
     .next-hike-line[hidden] { display: none; }
-    .reflection-trigger { right: max(1rem, env(safe-area-inset-right)); }
+    .landing-right {
+      position: absolute;
+      z-index: 2;
+      top: max(1rem, env(safe-area-inset-top));
+      right: max(1rem, env(safe-area-inset-right));
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .landing-right > button { position: static; }
+    .list-trigger:hover { background: #414e41; }
+    .list-trigger:focus-visible,
+    .hike-list-info:focus-visible { outline: 3px solid #315f8c; outline-offset: 3px; }
 
     .language-switch {
       bottom: max(1rem, env(safe-area-inset-bottom));
@@ -167,6 +180,7 @@
     }
 
     .hike-dialog,
+    .hike-list-dialog,
     .reflection-dialog {
       position: relative;
       width: 85vw;
@@ -193,6 +207,7 @@
     }
 
     .hike-dialog::backdrop,
+    .hike-list-dialog::backdrop,
     .reflection-dialog::backdrop {
       background: rgba(42, 52, 43, 0.48);
       backdrop-filter: blur(0.18rem);
@@ -207,6 +222,28 @@
       padding: clamp(1rem, 2.5vw, 1.5rem);
       border-bottom: 1px solid rgba(95, 104, 92, 0.28);
     }
+
+    .hike-list-dialog { max-width: 44rem; }
+    .hike-list-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    .hike-list-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .upcoming-list { list-style: none; margin: 0; padding: 0 1rem; }
+    .upcoming-list > li { padding: 0.85rem 0; border-bottom: 1px solid #bcc5b8; }
+    .upcoming-list > li:last-child { border-bottom: 0; }
+    .hike-list-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.5rem; }
+    .hike-list-row h3 { margin: 0; align-self: center; overflow-wrap: anywhere; }
+    .hike-list-row time, .hike-list-row .hike-location { grid-column: 1 / -1; }
+    .hike-list-row .hike-location { margin: 0; padding: 0; background: none; border: 0; }
+    .hike-list-info {
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #315f8c;
+      font: 700 1.5rem system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .hike-list-empty { padding: 0 1rem; }
 
     .hike-dialog .dialog-header {
       display: grid;
@@ -1090,6 +1127,9 @@
         <time></time>
       </p>
     </div>
+    <div class="landing-right">
+    <button class="list-trigger" id="list-button" type="button"
+      aria-haspopup="dialog" aria-controls="hike-list-dialog" aria-expanded="false">List</button>
     <button
       class="reflection-trigger"
       id="reflection-button"
@@ -1098,6 +1138,7 @@
       aria-controls="reflection-dialog"
       aria-expanded="false"
     >Reflection</button>
+    </div>
 
     <div class="language-switch" id="language-switch" role="group" aria-label="Language / Idioma">
       <button class="language-option" id="language-en" type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
@@ -1126,6 +1167,14 @@
         <span class="carousel-status" id="hike-position" role="status" aria-atomic="true"></span>
         <button class="carousel-control carousel-control--next" id="next-hike" type="button" aria-label="Show next hike">&#8250;</button>
       </footer>
+    </dialog>
+
+    <dialog class="hike-list-dialog" id="hike-list-dialog" aria-labelledby="hike-list-title">
+      <header class="dialog-header">
+        <h2 class="dialog-title" id="hike-list-title">Upcoming hikes</h2>
+        <button class="dialog-close" id="hike-list-close" type="button">Close</button>
+      </header>
+      <div class="hike-list-content" id="hike-list-content"></div>
     </dialog>
 
     <dialog class="reflection-dialog" id="reflection-dialog" aria-labelledby="reflection-title">
@@ -2235,6 +2284,11 @@
   <script>
     const APP_VERSION = "1.1.0";
     const infoButton = document.getElementById("info-button");
+    const listButton = document.getElementById("list-button");
+    const listDialog = document.getElementById("hike-list-dialog");
+    const listClose = document.getElementById("hike-list-close");
+    const listContent = document.getElementById("hike-list-content");
+    let listReturn = null;
     const nextHikeLine = document.getElementById("next-hike-line");
     const reflectionButton = document.getElementById("reflection-button");
     const hikeDialog = document.getElementById("hike-info");
@@ -2460,7 +2514,7 @@
       return link;
     };
 
-    const createLocation = (location) => {
+    const createLocation = (location, { compact = false } = {}) => {
       const section = document.createElement("section");
       section.className = "hike-location";
       const locationName = localizedText(location["schema:name"]) || translate("meetingPoint");
@@ -2472,10 +2526,11 @@
       const name = document.createElement("h4");
       name.className = "location-name";
       name.textContent = locationName;
-      section.append(label, name);
+      if (!compact) section.append(label);
+      section.append(name);
 
       const addressData = location["schema:address"];
-      if (addressData) {
+      if (addressData && !compact) {
         const address = document.createElement("address");
         address.className = "location-address";
 
@@ -2513,27 +2568,33 @@
       const latitude = geo?.["schema:latitude"];
       const longitude = geo?.["schema:longitude"];
       const hasCoordinates = Number.isFinite(latitude) && Number.isFinite(longitude);
-      const placeUrl = location.placeUrl;
+      const placeUrl = compact ? null : location.placeUrl;
+      const mapQuery = [locationName, addressData?.["schema:streetAddress"],
+        addressData?.["schema:addressLocality"], addressData?.["schema:addressRegion"]].filter(Boolean).join(", ");
 
-      if (hasCoordinates || placeUrl) {
+      if (hasCoordinates || placeUrl || compact) {
         const actions = document.createElement("div");
         actions.className = "location-actions";
 
-        if (hasCoordinates) {
+        if (hasCoordinates || compact) {
           const chooser = document.createElement("details");
           chooser.className = "map-chooser";
 
           const summary = document.createElement("summary");
-          summary.textContent = translate("openMap");
+          summary.textContent = compact ? (currentLanguage === "es" ? "Mapa" : "Map") : translate("openMap");
 
           const options = document.createElement("div");
           options.className = "map-options";
-          const encodedCoordinates = encodeURIComponent(`${latitude},${longitude}`);
+          const encodedCoordinates = encodeURIComponent(hasCoordinates ? `${latitude},${longitude}` : mapQuery);
           const encodedName = encodeURIComponent(locationName);
           options.append(
-            createLocationLink("Apple Maps", `https://maps.apple.com/?ll=${latitude},${longitude}&q=${encodedName}`),
+            createLocationLink("Apple Maps", hasCoordinates
+              ? `https://maps.apple.com/?ll=${latitude},${longitude}&q=${encodedName}`
+              : `https://maps.apple.com/?q=${encodedCoordinates}`),
             createLocationLink("Google Maps", `https://www.google.com/maps/search/?api=1&query=${encodedCoordinates}`),
-            createLocationLink("OpenStreetMap", `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`)
+            createLocationLink("OpenStreetMap", hasCoordinates
+              ? `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`
+              : `https://www.openstreetmap.org/search?query=${encodedCoordinates}`)
           );
           chooser.append(summary, options);
           actions.append(chooser);
@@ -3010,6 +3071,10 @@
     const updateStaticInterface = () => {
       document.documentElement.lang = currentLanguage;
       infoButton.textContent = translate("hikes");
+      listButton.textContent = currentLanguage === "es" ? "Lista" : "List";
+      document.getElementById("hike-list-title").textContent =
+        currentLanguage === "es" ? "Próximas caminatas" : "Upcoming hikes";
+      listClose.textContent = translate("close");
       updateNextHikeLine();
       reflectionButton.textContent = translate("reflection");
       closeButton.textContent = translate("close");
@@ -3091,6 +3156,52 @@
       closeButton.focus();
     };
 
+    const openList = () => {
+      const spanish = currentLanguage === "es";
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(new Date());
+      const part = (type) => parts.find((entry) => entry.type === type).value;
+      const today = `${part("year")}-${part("month")}-${part("day")}`;
+      const list = document.createElement("ul");
+      list.className = "upcoming-list";
+      hikes.filter((hike) => hike.date >= today).forEach((hike) => {
+        const item = document.createElement("li");
+        item.className = "hike-list-row";
+        const title = document.createElement("h3");
+        title.textContent = localizedText(hike["schema:name"]) || translate("hikes");
+        const details = document.createElement("button");
+        details.type = "button";
+        details.className = "hike-list-info";
+        details.textContent = "ⓘ";
+        details.setAttribute("aria-label", spanish ? `Detalles de ${title.textContent}` : `Details for ${title.textContent}`);
+        details.setAttribute("aria-haspopup", "dialog");
+        details.addEventListener("click", () => {
+          const index = hikes.findIndex((entry) => entry["@id"] === hike["@id"]);
+          if (index < 0) return;
+          listReturn = { button: details, scrollTop: listContent.scrollTop };
+          openDialog(index);
+        });
+        const time = document.createElement("time");
+        time.dateTime = `${hike.date}T${hike.startTime}`;
+        time.textContent = `${formatDate(hike.date)} · ${formatTime(hike.startTime)}`;
+        item.append(title, details, time);
+        if (hike["schema:location"]) item.append(createLocation(hike["schema:location"], { compact: true }));
+        list.append(item);
+      });
+      if (list.children.length) listContent.replaceChildren(list);
+      else {
+        const empty = document.createElement("p");
+        empty.className = "hike-list-empty";
+        empty.textContent = spanish ? "No hay caminatas programadas." : "No upcoming hikes are scheduled.";
+        listContent.replaceChildren(empty);
+      }
+      listDialog.showModal();
+      listButton.setAttribute("aria-expanded", "true");
+      listContent.scrollTop = 0;
+      listClose.focus();
+    };
+
     const closeDialog = () => {
       hikeDialog.close();
     };
@@ -3106,6 +3217,12 @@
     };
 
     infoButton.addEventListener("click", () => openDialog());
+    listButton.addEventListener("click", openList);
+    listClose.addEventListener("click", () => listDialog.close());
+    listDialog.addEventListener("close", () => {
+      listButton.setAttribute("aria-expanded", "false");
+      listButton.focus();
+    });
     window.addEventListener("focus", updateNextHikeLine);
     closeButton.addEventListener("click", closeDialog);
     reflectionButton.addEventListener("click", openReflection);
@@ -3169,7 +3286,11 @@
 
     hikeDialog.addEventListener("close", () => {
       infoButton.setAttribute("aria-expanded", "false");
-      infoButton.focus();
+      if (listReturn && listDialog.open) {
+        listContent.scrollTop = listReturn.scrollTop;
+        listReturn.button.focus({ preventScroll: true });
+      } else infoButton.focus();
+      listReturn = null;
     });
 
     reflectionDialog.addEventListener("click", (event) => {
