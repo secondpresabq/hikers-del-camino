@@ -662,15 +662,15 @@
       "hikeCode": "AB",
       "afterward": null,
       "directions": {
-        "en": "From Tramway Boulevard, turn east onto Simms Park Road just north of Academy Road. Pass the entrance booth and follow the north spur to the Cottonwood Springs parking area at Elena Gallegos Open Space. The posted Saturday entrance fee is $2 per vehicle, payable at a trailhead pay station. From the north lot, follow Trail 230A north and east to Trail 230 (Domingo Baca Trail).",
-        "es": "Desde Tramway Boulevard, gire hacia el este en Simms Park Road, justo al norte de Academy Road. Pase la caseta de entrada y siga por el ramal norte hasta el estacionamiento de Cottonwood Springs en Elena Gallegos Open Space. La tarifa de entrada vigente para los sábados es de $2 por vehículo y se paga en una de las máquinas al inicio de los senderos. Desde el estacionamiento norte, siga el sendero 230A hacia el norte y el este hasta el sendero 230 (Domingo Baca)."
+        "en": "From Tramway Boulevard, turn east onto Simms Park Road just north of Academy Road. Follow Simms Park Road to Elena Gallegos Open Space and meet at the map pin. The posted Saturday entrance fee is $2 per vehicle, payable at a trailhead pay station.",
+        "es": "Desde Tramway Boulevard, gire hacia el este en Simms Park Road, justo al norte de Academy Road. Siga por Simms Park Road hasta Elena Gallegos Open Space y reúnase en el punto marcado en el mapa. La tarifa de entrada vigente para los sábados es de $2 por vehículo y se paga en una de las máquinas al inicio de los senderos."
       },
       "bibleVerse": [],
       "prayer": null,
       "schema:name": "Domingo de Baca",
       "schema:location": {
         "@type": "schema:Place",
-        "schema:name": "Cottonwood Springs parking area, Elena Gallegos Open Space",
+        "schema:name": "Elena Gallegos Picnic Area at the end of Simms Park Road",
         "schema:address": {
           "@type": "schema:PostalAddress",
           "schema:streetAddress": "7100 Tramway Blvd NE",
@@ -681,8 +681,8 @@
         },
         "schema:geo": {
           "@type": "schema:GeoCoordinates",
-          "schema:latitude": 35.165817,
-          "schema:longitude": -106.472967
+          "schema:latitude": 35.16198783486756,
+          "schema:longitude": -106.473638813491
         },
         "placeUrl": "https://www.cabq.gov/parksandrecreation/open-space/lands/elena-gallegos-open-space"
       },
