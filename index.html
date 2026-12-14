@@ -1121,7 +1121,7 @@
       aria-haspopup="dialog"
       aria-controls="hike-info"
       aria-expanded="false"
-    >Hikes</button>
+    >Details</button>
       <p class="next-hike-line" id="next-hike-line" hidden>
         <span class="next-hike-marker" aria-hidden="true">◆</span><span id="next-hike-invitation"></span>
         <time></time>
@@ -2310,6 +2310,7 @@
     const messages = {
       en: {
         hikes: "Hikes",
+        details: "Details",
         reflection: "Reflection",
         languageControl: "Language",
         imageAlt: "A quiet sage-green desert trail leading toward mountains, with a weathered Hikers del Camino trail sign.",
@@ -2359,6 +2360,7 @@
       },
       es: {
         hikes: "Caminatas",
+        details: "Detalles",
         reflection: "Reflexión",
         languageControl: "Idioma",
         imageAlt: "Un tranquilo sendero desértico en tonos verde salvia conduce hacia las montañas, junto a un letrero desgastado de Hikers del Camino.",
@@ -3070,7 +3072,7 @@
 
     const updateStaticInterface = () => {
       document.documentElement.lang = currentLanguage;
-      infoButton.textContent = translate("hikes");
+      infoButton.textContent = translate("details");
       listButton.textContent = currentLanguage === "es" ? "Lista" : "List";
       document.getElementById("hike-list-title").textContent =
         currentLanguage === "es" ? "Próximas caminatas" : "Upcoming hikes";
