@@ -427,6 +427,7 @@
     }
 
     .hike-tag--carpool { background: #8b4720; }
+    .hike-tag--meal { background: #d9ad57; color: #49351f; }
     .hike-list-row .location-actions:has(.hike-tags) {
       display: grid;
       --map-width: 7.75rem;
@@ -446,6 +447,9 @@
         --map-width: 6.5rem;
         column-gap: 0.25rem;
       }
+    }
+    .hike-list-row .map-chooser:has(+ .hike-tags > :nth-child(3)) summary {
+      margin-block: 0.75rem;
     }
     .hike-list-row .map-chooser + .hike-tags {
       grid-area: 1 / 2;
@@ -2021,8 +2025,8 @@
                 "es": "Difícil"
               },
               "routeDescription": {
-                "en": "An 8-mile out-and-back on Domingo Baca Trail, with about 8 hours on foot. Shorter hikes are available. Because the terrain is difficult, the group should stay together throughout the hike. Bring your own packed lunch and drinking water. We plan to eat together during the hike at a suitable spot where we can keep the trail clear. Pack out all food scraps and trash. We will pause for a moment of remembrance at the TWA Flight 260 crash site.",
-                "es": "Recorrido de ida y vuelta de 8 millas por el sendero Domingo Baca, con unas 8 horas a pie. Hay opciones más cortas. Como el terreno es difícil, el grupo debe mantenerse unido durante toda la caminata. Traiga su propio almuerzo y agua potable. Planeamos comer juntos durante la caminata en un lugar adecuado donde podamos dejar libre el paso. Llévese todos los restos de comida y la basura. Haremos una pausa en el lugar del accidente del vuelo 260 de TWA para recordar a las víctimas."
+                "en": "An 8-mile out-and-back on Domingo Baca Trail, with about 8 hours on foot. Shorter hikes are available. Because the terrain is difficult, the group should stay together throughout the hike. Bring drinking water and pack out all trash. We will pause for a moment of remembrance at the TWA Flight 260 crash site.",
+                "es": "Recorrido de ida y vuelta de 8 millas por el sendero Domingo Baca, con unas 8 horas a pie. Hay opciones más cortas. Como el terreno es difícil, el grupo debe mantenerse unido durante toda la caminata. Traiga agua potable y llévese toda su basura. Haremos una pausa en el lugar del accidente del vuelo 260 de TWA para recordar a las víctimas."
               }
             }
           ],
@@ -2568,7 +2572,8 @@
     const createHikeTags = (hike) => {
       const sunday = new Date(`${hike.date}T00:00:00Z`).getUTCDay() === 0;
       const carpool = hike.carpool === true;
-      if (!sunday && !carpool) return null;
+      const meal = Boolean(localizedText(hike.afterward).trim());
+      if (!sunday && !carpool && !meal) return null;
 
       const tags = document.createElement("span");
       tags.className = "hike-tags";
@@ -2580,6 +2585,7 @@
       };
       if (sunday) addTag("sunday", "Sunday", "Domingo");
       if (carpool) addTag("carpool", "Carpool", "Compartir carro");
+      if (meal) addTag("meal", "Meal", "Comida");
       return tags;
     };
 
