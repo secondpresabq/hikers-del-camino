@@ -765,6 +765,8 @@
       outline-offset: 3px;
     }
 
+    .hike-list-row .map-options { scroll-margin-block: 0.75rem; }
+
     .map-options {
       display: grid;
       gap: 0.5rem;
@@ -2841,6 +2843,12 @@
               : `https://www.openstreetmap.org/search?query=${encodedCoordinates}`)
           );
           chooser.append(summary, options);
+          if (compact) {
+            chooser.addEventListener("toggle", () => {
+              if (!chooser.open) return;
+              options.scrollIntoView({ block: "nearest", inline: "nearest" });
+            });
+          }
           actions.append(chooser);
         }
 
