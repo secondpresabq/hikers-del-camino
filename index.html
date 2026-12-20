@@ -1414,130 +1414,121 @@
       },
       "@graph": [
         {
-          "@id": "#hike-001",
+          "@id": "#hike-017",
           "@type": "schema:Event",
-          "hikeCode": "AA",
-          "afterward": {
-            "en": "Hikers picnic at 3 Pinon Place",
-            "es": "Picnic del grupo en 3 Pinon Place"
-          },
+          "hikeCode": "AE",
+          "afterward": null,
           "directions": {
-            "en": "Take I-40 to NM-14 North",
-            "es": "Tome la I-40 hasta la NM-14 y continúe hacia el norte"
+            "en": "From Albuquerque, take I-25 south to exit 203 for Los Lunas. Head west on NM 6 past mile marker 30, then turn left into the signed trailhead parking area.",
+            "es": "Desde Albuquerque, tome la I-25 hacia el sur hasta la salida 203 hacia Los Lunas. Siga por la NM 6 hacia el oeste. Después del marcador de la milla 30, gire a la izquierda para entrar al estacionamiento señalizado al inicio del sendero."
           },
-          "bibleVerse": [
-            {
-              "@type": "hike:BibleGatewayLink",
-              "language": "en",
-              "reference": "John 1:1-4",
-              "verseUrl": "https://www.biblegateway.com/passage/?search=John%201%3A1-4&version=NASB"
-            },
-            {
-              "@type": "hike:BibleGatewayLink",
-              "language": "es",
-              "reference": "Juan 1:1-4",
-              "verseUrl": "https://www.biblegateway.com/passage/?search=John%201%3A1-4&version=RVR1995"
-            }
-          ],
-          "prayer": {
-            "en": "Thank you, Lord. Amen.",
-            "es": "Gracias a Dios. Amén."
-          },
-          "schema:name": "Guitierrez Canyon Trail",
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "El Cerro de Los Lunas and El Cerro Peak Trail",
           "schema:location": {
             "@type": "schema:Place",
-            "schema:name": "Cabra Coffee",
+            "schema:name": "El Cerro de Los Lunas Trailhead",
             "schema:address": {
               "@type": "schema:PostalAddress",
-              "schema:streetAddress": "12216 NM-14 N",
-              "schema:addressLocality": "Cedar Crest",
+              "schema:streetAddress": "NM 6 near milepost 29.7",
+              "schema:addressLocality": "Los Lunas",
               "schema:addressRegion": "NM",
-              "schema:postalCode": "87008",
+              "schema:postalCode": "87031",
               "schema:addressCountry": "US"
             },
             "schema:geo": {
               "@type": "schema:GeoCoordinates",
-              "schema:latitude": 35.12902,
-              "schema:longitude": -106.3661
+              "schema:latitude": 34.822617,
+              "schema:longitude": -106.811583
             },
-            "placeUrl": "https://cabracoffee.com"
+            "placeUrl": "https://loslunas.com/explore/el-cerro-de-los-lunas-trailhead/"
           },
           "routeOptions": [
             {
               "@type": "hike:HikeOption",
-              "optionType": "shorter",
-              "schema:name": "Shorter hike",
-              "distanceMiles": 2,
-              "elevationGainFeet": 500,
+              "optionType": "longer",
+              "schema:name": "Longer hike",
+              "distanceMiles": 5,
+              "estimatedDuration": "PT3H",
               "shade": {
-                "en": "Mostly shaded",
-                "es": "Mayormente con sombra"
-              },
-              "estimatedDuration": "PT1H30M",
-              "difficulty": {
-                "en": "Kinda Moderate",
-                "es": "Más o menos moderada"
+                "en": "No shade",
+                "es": "Sin sombra"
               },
               "routeDescription": {
-                "en": "Up to the ridge and back.",
-                "es": "Hasta la cresta y de regreso."
-              }
+                "en": "A 5-mile loop via El Cerro de Los Lunas and El Cerro Peak Trail. Allow at least 3 hours on foot. Shorter hikes are possible. Estimated elevation gain: 750 ft.",
+                "es": "Recorrido circular de 5 millas por El Cerro de Los Lunas y El Cerro Peak Trail. Calcule al menos 3 horas a pie. Hay opciones más cortas. Desnivel positivo estimado: 750 pies."
+              },
+              "elevationGainFeet": 750
+            }
+          ],
+          "date": "2026-01-24",
+          "startTime": "09:30:00"
+        },
+        {
+          "@id": "#hike-018",
+          "@type": "schema:Event",
+          "hikeCode": "WR",
+          "fartherAway": true,
+          "afterward": null,
+          "directions": {
+            "en": "From Bernalillo, take US 550 northwest toward Cuba for about 20 miles. About 2 miles before San Ysidro, turn left onto Cabezon Road (CR 906). Keep left at the fork and follow the road 4.4 miles from US 550 to the gravel parking lot.",
+            "es": "Desde Bernalillo, tome la US 550 hacia el noroeste rumbo a Cuba por unas 20 millas. Unas 2 millas antes de San Ysidro, gire a la izquierda en Cabezon Road (CR 906). Manténgase a la izquierda en la bifurcación. Desde la US 550 son 4.4 millas hasta el estacionamiento de grava."
+          },
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "White Ridge Trail",
+          "schema:location": {
+            "@type": "schema:Place",
+            "schema:name": "White Ridge Trailhead (main gravel parking lot)",
+            "schema:address": {
+              "@type": "schema:PostalAddress",
+              "schema:streetAddress": "Cabezon Road (CR 906)",
+              "schema:addressLocality": "San Ysidro",
+              "schema:addressRegion": "NM",
+              "schema:addressCountry": "US"
             },
+            "schema:geo": {
+              "@type": "schema:GeoCoordinates",
+              "schema:latitude": 35.49846417,
+              "schema:longitude": -106.8414356
+            },
+            "placeUrl": "https://www.blm.gov/visit/white-ridge-bike-trails"
+          },
+          "routeOptions": [
             {
               "@type": "hike:HikeOption",
               "optionType": "longer",
               "schema:name": "Longer hike",
-              "distanceMiles": 5.5,
-              "elevationGainFeet": 800,
-              "shade": {
-                "en": "Mostly shaded",
-                "es": "Mayormente con sombra"
-              },
+              "distanceMiles": 6,
               "estimatedDuration": "PT3H",
-              "difficulty": {
-                "en": "Kinda hard",
-                "es": "Algo difícil"
+              "shade": {
+                "en": "No shade",
+                "es": "Sin sombra"
               },
               "routeDescription": {
-                "en": "Figure eight hike up to the ridge, across the open space, down rocky wagon trail.",
-                "es": "Ruta en forma de ocho hasta la cresta, a través del espacio abierto y de regreso por el sendero rocoso para carretas."
+                "en": "Follow the 6-mile loop counterclockwise. Allow at least 3 hours on foot. Shorter hikes are possible.\n\nGuidebook reference — Hike 47 in 60 Hikes Within 60 Miles: Albuquerque by David Ryan and Stephen Ausherman.",
+                "es": "Recorra el circuito de 6 millas en sentido contrario a las manecillas del reloj. Calcule al menos 3 horas a pie. Hay opciones más cortas.\n\nReferencia de la guía — Caminata 47 de 60 Hikes Within 60 Miles: Albuquerque, de David Ryan y Stephen Ausherman."
               }
             }
           ],
-          "date": "2026-09-17",
-          "startTime": "08:30:00"
+          "date": "2026-02-28",
+          "startTime": "09:30:00"
         },
         {
-          "@id": "#hike-002",
+          "@id": "#hike-019",
           "@type": "schema:Event",
-          "hikeCode": "AB",
+          "hikeCode": "EG",
           "afterward": {
-            "en": "Beverages and snacks at Great Bear Brewhall",
-            "es": "Bebidas y bocadillos en Great Bear Brewhall"
+            "en": "Optional lunch after the hike at Boxing Bear Brewing Company, 12501 Candelaria Road NE, Albuquerque.",
+            "es": "Almuerzo opcional después de la caminata en Boxing Bear Brewing Company, 12501 Candelaria Road NE, Albuquerque."
           },
           "directions": {
-            "en": "Take Tramway to Simms Park Road",
-            "es": "Tome Tramway Boulevard hasta Simms Park Road"
+            "en": "Take Central Avenue or I-40 east to Tramway Boulevard. Head north past Academy Road and turn right onto Simms Park Road. Follow it east to the Elena Gallegos entrance and picnic area. Pay for parking at one of the machines.",
+            "es": "Tome Central Avenue o la I-40 hacia el este hasta Tramway Boulevard. Siga hacia el norte, pase Academy Road y gire a la derecha en Simms Park Road. Siga hacia el este hasta la entrada y el área de picnic de Elena Gallegos. Pague el estacionamiento en una de las máquinas."
           },
-          "bibleVerse": [
-            {
-              "@type": "hike:BibleGatewayLink",
-              "language": "en",
-              "reference": "John 1:1-4",
-              "verseUrl": "https://www.biblegateway.com/passage/?search=John%201%3A1-4&version=NASB"
-            },
-            {
-              "@type": "hike:BibleGatewayLink",
-              "language": "es",
-              "reference": "Juan 1:1-4",
-              "verseUrl": "https://www.biblegateway.com/passage/?search=John%201%3A1-4&version=RVR1995"
-            }
-          ],
-          "prayer": {
-            "en": "Thank you, Lord. Amen.",
-            "es": "Gracias a Dios. Amén."
-          },
-          "schema:name": "Domingo Baca",
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Elena Gallegos Open Space (Picnic Area to Tramway Circle)",
           "schema:location": {
             "@type": "schema:Place",
             "schema:name": "Elena Gallegos Picnic Area at the end of Simms Park Road",
@@ -1551,84 +1542,416 @@
             },
             "schema:geo": {
               "@type": "schema:GeoCoordinates",
-              "schema:latitude": 35.1619891,
-              "schema:longitude": -106.4705789
+              "schema:latitude": 35.16198783486756,
+              "schema:longitude": -106.473638813491
             },
             "placeUrl": "https://www.cabq.gov/parksandrecreation/open-space/lands/elena-gallegos-open-space"
           },
           "routeOptions": [
             {
               "@type": "hike:HikeOption",
-              "optionType": "shorter",
-              "schema:name": "Shorter hike",
-              "distanceMiles": 1.5,
-              "elevationGainFeet": 100,
+              "optionType": "longer",
+              "schema:name": "Longer hike",
+              "distanceMiles": 6,
+              "estimatedDuration": "PT3H",
               "shade": {
-                "en": "No shade",
-                "es": "Sin sombra"
-              },
-              "estimatedDuration": "PT1H",
-              "difficulty": {
-                "en": "Kinda easy",
-                "es": "Más o menos fácil"
+                "en": "Little shade",
+                "es": "Poca sombra"
               },
               "routeDescription": {
-                "en": "Out to the Domingo Baca trailhead and back.",
-                "es": "Hasta el inicio del sendero Domingo Baca y de regreso."
+                "en": "A 6-mile loop through the foothills from the Elena Gallegos Picnic Area to Tramway Circle and back. Allow at least 3 hours on foot. Shorter hikes are possible.",
+                "es": "Recorrido circular de 6 millas por las faldas de la sierra, desde el área de picnic de Elena Gallegos hasta Tramway Circle y de regreso. Calcule al menos 3 horas a pie. Hay opciones más cortas."
               }
+            }
+          ],
+          "date": "2026-03-14",
+          "startTime": "09:00:00"
+        },
+        {
+          "@id": "#hike-020",
+          "@type": "schema:Event",
+          "hikeCode": "LL",
+          "afterward": null,
+          "directions": {
+            "en": "Take Central Avenue or I-40 east to Tramway Boulevard. Head north for about 5 miles and turn right onto Tramway Road NE. Follow the signs to the tram entrance. Park to the left of the tram building near the trailhead.",
+            "es": "Tome Central Avenue o la I-40 hacia el este hasta Tramway Boulevard. Siga hacia el norte unas 5 millas y gire a la derecha en Tramway Road NE. Siga las señales hasta la entrada del teleférico. Estacione a la izquierda del edificio del teleférico, cerca del inicio del sendero."
+          },
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "La Luz Trail",
+          "schema:location": {
+            "@type": "schema:Place",
+            "schema:name": "Sandia Tram Base Parking Lot",
+            "schema:address": {
+              "@type": "schema:PostalAddress",
+              "schema:streetAddress": "30 Tramway Rd NE",
+              "schema:addressLocality": "Albuquerque",
+              "schema:addressRegion": "NM",
+              "schema:postalCode": "87122",
+              "schema:addressCountry": "US"
             },
+            "schema:geo": {
+              "@type": "schema:GeoCoordinates",
+              "schema:latitude": 35.191717,
+              "schema:longitude": -106.479083
+            },
+            "placeUrl": "https://sandiapeak.com/tram-faqs/"
+          },
+          "routeOptions": [
             {
               "@type": "hike:HikeOption",
               "optionType": "longer",
               "schema:name": "Longer hike",
-              "distanceMiles": 6,
-              "elevationGainFeet": 1500,
-              "shade": {
-                "en": "No shade",
-                "es": "Sin sombra"
-              },
+              "distanceMiles": 9,
               "estimatedDuration": "PT6H",
-              "difficulty": {
-                "en": "Pretty hard, actually",
-                "es": "Bastante difícil, la verdad"
+              "shade": {
+                "en": "Mostly shaded",
+                "es": "Mayormente con sombra"
               },
               "routeDescription": {
-                "en": "Up to the TWA crash sight and back.",
-                "es": "Hasta el sitio del accidente aéreo de TWA y de regreso."
+                "en": "Hike 9 miles uphill on La Luz Trail and ride the tram back down. Allow at least 6 hours on foot. Shorter hikes are possible.\n\nGuidebook reference — Hike 6 in 60 Hikes Within 60 Miles: Albuquerque by David Ryan and Stephen Ausherman.",
+                "es": "Suba 9 millas a pie por el sendero La Luz y baje en teleférico. Calcule al menos 6 horas de caminata. Hay opciones más cortas.\n\nReferencia de la guía — Caminata 6 de 60 Hikes Within 60 Miles: Albuquerque, de David Ryan y Stephen Ausherman."
+              },
+              "difficulty": {
+                "en": "Strenuous",
+                "es": "Exigente"
               }
             }
           ],
-          "date": "2026-09-28",
+          "date": "2026-04-25",
+          "startTime": "08:30:00"
+        },
+        {
+          "@id": "#hike-021",
+          "@type": "schema:Event",
+          "hikeCode": "ML",
+          "afterward": null,
+          "directions": {
+            "en": "Take I-25 south to exit 195 toward Belen. Follow North Main Street for 4.6 miles. Turn left onto Reinken Avenue (NM 309) and drive east 2.4 miles, crossing the railroad tracks and the river. Turn right onto Rio Communities Boulevard (NM 47). Continue southeast 7.4 miles and turn left onto Mallette Road. Follow this unpaved road 5.6 miles to the T intersection with Military Way. Turn left and drive north 0.7 mile. Turn right onto the dirt road along the north side of a fence. Follow it for about 5 miles as it curves north, then turn right and drive 1.2 miles to the parking area.",
+            "es": "Tome la I-25 hacia el sur hasta la salida 195 rumbo a Belén. Siga por North Main Street 4.6 millas. Gire a la izquierda en Reinken Avenue (NM 309) y avance 2.4 millas hacia el este, cruzando las vías del tren y el río. Gire a la derecha en Rio Communities Boulevard (NM 47). Avance 7.4 millas hacia el sureste y gire a la izquierda en Mallette Road. Siga por este camino de terracería 5.6 millas hasta el cruce en T con Military Way. Gire a la izquierda y avance 0.7 millas hacia el norte. Gire a la derecha en el camino de terracería que bordea el lado norte de una cerca. Siga por ese camino unas 5 millas mientras da vuelta hacia el norte. Luego gire a la derecha y avance 1.2 millas hasta el estacionamiento."
+          },
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Monte Largo Canyon Trail",
+          "schema:location": {
+            "@type": "schema:Place",
+            "schema:name": "Monte Largo Canyon Trailhead",
+            "schema:address": {
+              "@type": "schema:PostalAddress",
+              "schema:addressRegion": "NM",
+              "schema:addressCountry": "US"
+            },
+            "schema:geo": {
+              "@type": "schema:GeoCoordinates",
+              "schema:latitude": 34.6008,
+              "schema:longitude": -106.498167
+            },
+            "placeUrl": "https://aschg.org/hike/monte-largo-canyon/"
+          },
+          "routeOptions": [
+            {
+              "@type": "hike:HikeOption",
+              "optionType": "longer",
+              "schema:name": "Longer hike",
+              "distanceMiles": 5,
+              "estimatedDuration": "PT3H",
+              "shade": {
+                "en": "Mostly shaded",
+                "es": "Mayormente con sombra"
+              },
+              "routeDescription": {
+                "en": "A 5-mile out-and-back hike in Monte Largo Canyon near Belen. Allow 3 hours on foot. Shorter hikes are possible.\n\nGuidebook reference — Hike 54 in 60 Hikes Within 60 Miles: Albuquerque by David Ryan and Stephen Ausherman.",
+                "es": "Caminata de ida y vuelta de 5 millas en Monte Largo Canyon, cerca de Belén. Calcule 3 horas a pie. Hay opciones más cortas.\n\nReferencia de la guía — Caminata 54 de 60 Hikes Within 60 Miles: Albuquerque, de David Ryan y Stephen Ausherman."
+              }
+            }
+          ],
+          "date": "2026-05-30",
+          "startTime": "10:00:00"
+        },
+        {
+          "@id": "#hike-001",
+          "@type": "schema:Event",
+          "hikeCode": "GC",
+          "afterward": {
+            "en": "Optional lunch at the Flynns’ home in Sandia Park after the hike.",
+            "es": "Al terminar la caminata, habrá un almuerzo opcional en casa de la familia Flynn, en Sandia Park."
+          },
+          "directions": {
+            "en": "Take Central Avenue or I-40 east through the pass to Tijeras. Follow NM 14 north for about 4 miles. Just past Ace Hardware, look for Cabra Coffee on the right. Hiker parking and the trailhead are behind the coffee shop.",
+            "es": "Tome Central Avenue o la I-40 hacia el este hasta Tijeras. Siga por la NM 14 hacia el norte unas 4 millas. Al pasar Ace Hardware, verá Cabra Coffee a la derecha. El estacionamiento para caminantes y el inicio del sendero están detrás de la cafetería."
+          },
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Milne/Gutierrez Canyon Open Space Circle Trail",
+          "schema:location": {
+            "@type": "schema:Place",
+            "schema:name": "Cabra Coffee",
+            "schema:address": {
+              "@type": "schema:PostalAddress",
+              "schema:streetAddress": "12216 NM-14 N",
+              "schema:addressLocality": "Cedar Crest",
+              "schema:addressRegion": "NM",
+              "schema:postalCode": "87008",
+              "schema:addressCountry": "US"
+            },
+            "schema:geo": {
+              "@type": "schema:GeoCoordinates",
+              "schema:latitude": 35.12921131658723,
+              "schema:longitude": -106.36570186529607
+            },
+            "placeUrl": "https://cabracoffee.com"
+          },
+          "routeOptions": [
+            {
+              "@type": "hike:HikeOption",
+              "optionType": "longer",
+              "schema:name": "Longer hike",
+              "distanceMiles": 5,
+              "shade": {
+                "en": "Mostly shaded",
+                "es": "Mayormente con sombra"
+              },
+              "estimatedDuration": "PT2H30M",
+              "routeDescription": {
+                "en": "A 5-mile loop through Milne/Gutierrez Canyon Open Space. Allow 2½ hours or more on foot. Shorter hikes are possible.",
+                "es": "Recorrido circular de 5 millas por Milne/Gutierrez Canyon Open Space. Calcule al menos dos horas y media a pie. Hay opciones más cortas."
+              }
+            }
+          ],
+          "date": "2026-06-13",
           "startTime": "09:30:00"
+        },
+        {
+          "@id": "#hike-022",
+          "@type": "schema:Event",
+          "hikeCode": "CO",
+          "afterward": {
+            "en": "Optional lunch after the hike at Hannah and Nate’s Restaurant, 4512 Corrales Road. The 2026 plan lists a 2 PM closing time.",
+            "es": "Al terminar la caminata, habrá un almuerzo opcional en Hannah and Nate’s Restaurant, 4512 Corrales Road. Según el plan de 2026, el restaurante cerraba a las 2 p. m."
+          },
+          "directions": {
+            "en": "From downtown Albuquerque, take I-25 north to Alameda. Turn right onto Corrales Road, then left onto Jones Road. Park at the Corrales Recreation Center.",
+            "es": "Desde el centro de Albuquerque, tome la I-25 hacia el norte hasta Alameda. Gire a la derecha en Corrales Road y luego a la izquierda en Jones Road. Estacione en el Corrales Recreation Center."
+          },
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Corrales Acequias Walk",
+          "schema:location": {
+            "@type": "schema:Place",
+            "schema:name": "Corrales Recreation Center",
+            "schema:address": {
+              "@type": "schema:PostalAddress",
+              "schema:streetAddress": "500 Jones Road",
+              "schema:addressLocality": "Corrales",
+              "schema:addressRegion": "NM",
+              "schema:postalCode": "87048",
+              "schema:addressCountry": "US"
+            },
+            "schema:geo": {
+              "@type": "schema:GeoCoordinates",
+              "schema:latitude": 35.221555625485784,
+              "schema:longitude": -106.6213141634384
+            },
+            "placeUrl": "https://www.corrales-nm.org/333/Fitness-Gym-Information"
+          },
+          "routeOptions": [
+            {
+              "@type": "hike:HikeOption",
+              "optionType": "longer",
+              "schema:name": "Longer hike",
+              "distanceMiles": 7.4,
+              "estimatedDuration": "PT3H30M",
+              "shade": {
+                "en": "Half shaded",
+                "es": "Sombra en la mitad del recorrido"
+              },
+              "routeDescription": {
+                "en": "Walk a 7.4-mile loop along the Corrales acequias. Allow 3½ to 4 hours on foot. Shorter hikes are possible.\n\nGuidebook reference — Hike 4 in 60 Hikes Within 60 Miles: Albuquerque by David Ryan and Stephen Ausherman.",
+                "es": "Recorra un circuito de 7.4 millas por las acequias de Corrales. Calcule entre 3 horas y media y 4 horas a pie. Hay opciones más cortas.\n\nReferencia de la guía — Caminata 4 de 60 Hikes Within 60 Miles: Albuquerque, de David Ryan y Stephen Ausherman."
+              }
+            }
+          ],
+          "date": "2026-07-25",
+          "startTime": "09:00:00"
+        },
+        {
+          "@id": "#hike-023",
+          "@type": "schema:Event",
+          "hikeCode": "PL",
+          "afterward": null,
+          "directions": {
+            "en": "From Tramway Boulevard north of the Sandia Tram, turn onto Forest Road 333. Continue past the turnoff for the Juan Tabo Picnic Area and La Luz Trailhead onto the unpaved Forest Road 333D. Look for the Piedra Lisa South parking area on the left.",
+            "es": "Desde Tramway Boulevard, al norte del teleférico de Sandia, tome el camino forestal 333. Pase la desviación al área de picnic Juan Tabo y al sendero La Luz. Continúe por el camino de terracería 333D hasta el estacionamiento de Piedra Lisa Sur, a la izquierda."
+          },
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Piedra Lisa Trail",
+          "schema:location": {
+            "@type": "schema:Place",
+            "schema:name": "Piedra Lisa South Trailhead",
+            "schema:address": {
+              "@type": "schema:PostalAddress",
+              "schema:streetAddress": "Forest Road 333D",
+              "schema:addressRegion": "NM",
+              "schema:addressCountry": "US"
+            },
+            "schema:geo": {
+              "@type": "schema:GeoCoordinates",
+              "schema:latitude": 35.22281,
+              "schema:longitude": -106.48348
+            },
+            "placeUrl": "https://aschg.org/hike/piedra-lisa-south/"
+          },
+          "routeOptions": [
+            {
+              "@type": "hike:HikeOption",
+              "optionType": "longer",
+              "schema:name": "Longer hike",
+              "distanceMiles": 4.2,
+              "estimatedDuration": "PT3H",
+              "shade": {
+                "en": "Mostly shaded",
+                "es": "Mayormente con sombra"
+              },
+              "routeDescription": {
+                "en": "A 4.2-mile out-and-back hike on Piedra Lisa Trail. Allow 3 hours on foot. Shorter hikes are possible. Estimated elevation gain: 1,200 ft.\n\nGuidebook reference — Hike 9 in 60 Hikes Within 60 Miles: Albuquerque by David Ryan and Stephen Ausherman.",
+                "es": "Caminata de ida y vuelta de 4.2 millas por el sendero Piedra Lisa. Calcule 3 horas a pie. Hay opciones más cortas. Desnivel positivo estimado: 1,200 pies.\n\nReferencia de la guía — Caminata 9 de 60 Hikes Within 60 Miles: Albuquerque, de David Ryan y Stephen Ausherman."
+              },
+              "difficulty": {
+                "en": "Moderate",
+                "es": "Moderada"
+              },
+              "elevationGainFeet": 1200
+            }
+          ],
+          "date": "2026-08-22",
+          "startTime": "09:00:00"
+        },
+        {
+          "@id": "#hike-024",
+          "@type": "schema:Event",
+          "hikeCode": "GB",
+          "carpool": true,
+          "afterward": {
+            "en": "Group dinner after the hike at Harry’s Roadhouse, 96 B Old Las Vegas Highway, Santa Fe.",
+            "es": "Cena en grupo después de la caminata en Harry’s Roadhouse, 96 B Old Las Vegas Highway, Santa Fe."
+          },
+          "directions": {
+            "en": "Meet after church at 2:45 PM at Second Presbyterian Church, on the northeast corner of Edith Boulevard and Lomas Boulevard in Albuquerque. Carpools leave at 3 PM for Galisteo Basin Preserve. The drive from the church to the trailhead is about 72 miles.",
+            "es": "Después del servicio religioso, nos reuniremos a las 2:45 p. m. en Second Presbyterian Church, en la esquina noreste de Edith Boulevard y Lomas Boulevard, en Albuquerque. Saldremos en carros compartidos a las 3 p. m. rumbo a Galisteo Basin Preserve. Desde la iglesia hasta el inicio del sendero son unas 72 millas en carro."
+          },
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Galisteo Basin Preserve (Inclusion Sunday)",
+          "schema:location": {
+            "@type": "schema:Place",
+            "schema:name": "Second Presbyterian Church",
+            "schema:address": {
+              "@type": "schema:PostalAddress",
+              "schema:streetAddress": "812 Edith Blvd NE",
+              "schema:addressLocality": "Albuquerque",
+              "schema:addressRegion": "NM",
+              "schema:postalCode": "87102",
+              "schema:addressCountry": "US"
+            },
+            "schema:geo": {
+              "@type": "schema:GeoCoordinates",
+              "schema:latitude": 35.09048,
+              "schema:longitude": -106.640212
+            },
+            "placeUrl": "https://www.secondpresabq.org/"
+          },
+          "routeOptions": [
+            {
+              "@type": "hike:HikeOption",
+              "optionType": "longer",
+              "schema:name": "Longer hike",
+              "estimatedDuration": "PT3H",
+              "routeDescription": {
+                "en": "The Inclusion Sunday hike at Galisteo Basin Preserve covered an estimated 4 miles in 3 hours, from 4 to 7 PM.",
+                "es": "La caminata del Domingo de la Inclusión en Galisteo Basin Preserve fue de aproximadamente 4 millas en 3 horas, de 4 a 7 de la tarde."
+              },
+              "distanceMiles": 4,
+              "shade": {
+                "en": "Minimal shade",
+                "es": "Muy poca sombra"
+              }
+            }
+          ],
+          "date": "2026-09-13",
+          "startTime": "14:45:00",
+          "fartherAway": true
+        },
+        {
+          "@id": "#hike-002",
+          "@type": "schema:Event",
+          "hikeCode": "AB",
+          "afterward": null,
+          "directions": {
+            "en": "Take Central Avenue or I-40 east to Tramway Boulevard. Head north past Academy Road and turn right onto Simms Park Road. Follow it east to the Elena Gallegos entrance and picnic area. Pay for parking at one of the machines.",
+            "es": "Tome Central Avenue o la I-40 hacia el este hasta Tramway Boulevard. Siga hacia el norte, pase Academy Road y gire a la derecha en Simms Park Road. Siga hacia el este hasta la entrada y el área de picnic de Elena Gallegos. Pague el estacionamiento en una de las máquinas."
+          },
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Domingo Baca Trail (Flight 260 Remembrance)",
+          "schema:location": {
+            "@type": "schema:Place",
+            "schema:name": "Elena Gallegos Picnic Area at the end of Simms Park Road",
+            "schema:address": {
+              "@type": "schema:PostalAddress",
+              "schema:streetAddress": "7100 Tramway Blvd NE",
+              "schema:addressLocality": "Albuquerque",
+              "schema:addressRegion": "NM",
+              "schema:postalCode": "87122",
+              "schema:addressCountry": "US"
+            },
+            "schema:geo": {
+              "@type": "schema:GeoCoordinates",
+              "schema:latitude": 35.16198783486756,
+              "schema:longitude": -106.473638813491
+            },
+            "placeUrl": "https://www.cabq.gov/parksandrecreation/open-space/lands/elena-gallegos-open-space"
+          },
+          "routeOptions": [
+            {
+              "@type": "hike:HikeOption",
+              "optionType": "longer",
+              "schema:name": "Longer hike",
+              "distanceMiles": 8,
+              "shade": {
+                "en": "Partly shaded",
+                "es": "Sombra parcial"
+              },
+              "estimatedDuration": "PT8H",
+              "routeDescription": {
+                "en": "An 8-mile out-and-back hike of about 8 hours. Stay together throughout the hike because of the difficult terrain. Bring your own picnic lunch to eat together on the trail. We will pause at the TWA Flight 260 crash site for a moment of remembrance. Shorter hikes are possible. Estimated elevation gain: 2,400 ft.",
+                "es": "Caminata de ida y vuelta de 8 millas y unas 8 horas. Por lo difícil del terreno, el grupo debe permanecer unido durante toda la caminata. Traiga su propio almuerzo para comer juntos en el sendero. Haremos una pausa en el lugar del accidente del vuelo 260 de TWA para recordar a las víctimas. Hay opciones más cortas. Desnivel positivo estimado: 2,400 pies."
+              },
+              "elevationGainFeet": 2400,
+              "difficulty": {
+                "en": "Difficult",
+                "es": "Difícil"
+              }
+            }
+          ],
+          "date": "2026-09-26",
+          "startTime": "09:00:00"
         },
         {
           "@id": "#hike-003",
           "@type": "schema:Event",
           "hikeCode": "AC",
-          "afterward": null,
+          "afterward": {
+            "en": "Optional lunch after the hike at Roots Farm Cafe, 11784 NM 337, Tijeras.",
+            "es": "Almuerzo opcional después de la caminata en Roots Farm Cafe, 11784 NM 337, Tijeras."
+          },
           "directions": {
-            "en": "Take I-40 East to Tijeras",
-            "es": "Tome la I-40 hacia el este hasta Tijeras"
+            "en": "Take I-40 or Central Avenue east through the pass to Tijeras. Meet at East Mountain Library, 487 NM 333 (Old Route 66), to carpool. The trailhead is 5 miles south of Tijeras on NM 337.",
+            "es": "Tome la I-40 o Central Avenue hacia el este hasta Tijeras. Nos reuniremos en la biblioteca East Mountain, en el 487 de la NM 333 (antigua Ruta 66), para compartir carros. El sendero comienza a 5 millas al sur de Tijeras por la NM 337."
           },
-          "bibleVerse": [
-            {
-              "@type": "hike:BibleGatewayLink",
-              "language": "en",
-              "reference": "John 1:1-4",
-              "verseUrl": "https://www.biblegateway.com/passage/?search=John%201%3A1-4&version=NASB"
-            },
-            {
-              "@type": "hike:BibleGatewayLink",
-              "language": "es",
-              "reference": "Juan 1:1-4",
-              "verseUrl": "https://www.biblegateway.com/passage/?search=John%201%3A1-4&version=RVR1995"
-            }
-          ],
-          "prayer": {
-            "en": "Thank you, Lord. Amen.",
-            "es": "Gracias a Dios. Amén."
-          },
-          "schema:name": "Otero Canyon",
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Otero Canyon & Blue Ribbon Trails",
           "schema:location": {
             "@type": "schema:Place",
             "schema:name": "East Mountain Library",
@@ -1643,55 +1966,86 @@
             },
             "schema:geo": {
               "@type": "schema:GeoCoordinates",
-              "schema:latitude": 35.0794912,
-              "schema:longitude": -106.390024
+              "schema:latitude": 35.07979213249285,
+              "schema:longitude": -106.38941173831586
             },
             "placeUrl": "https://abqlibrary.org/eastmountain"
           },
           "routeOptions": [
             {
               "@type": "hike:HikeOption",
-              "optionType": "shorter",
-              "schema:name": "Shorter hike",
-              "distanceMiles": 1.5,
-              "elevationGainFeet": 200,
+              "optionType": "longer",
+              "schema:name": "Longer hike",
+              "distanceMiles": 5.5,
               "shade": {
-                "en": "Partial shade",
-                "es": "Sombra parcial"
+                "en": "Mostly shaded",
+                "es": "Mayormente con sombra"
               },
-              "estimatedDuration": "PT1H",
-              "difficulty": {
-                "en": "Tricky here and there",
-                "es": "Con algunos tramos complicados"
-              },
+              "estimatedDuration": "PT3H",
               "routeDescription": {
-                "en": "Into the Otero Canyon and back.",
-                "es": "Hacia Otero Canyon y de regreso."
+                "en": "A 5.5-mile loop on the Otero Canyon and Blue Ribbon trails. Allow 3 hours on foot. Shorter hikes are possible.",
+                "es": "Recorrido circular de 5.5 millas por los senderos Otero Canyon y Blue Ribbon. Calcule 3 horas a pie. Hay opciones más cortas."
               }
+            }
+          ],
+          "date": "2026-10-24",
+          "startTime": "09:30:00",
+          "carpool": true
+        },
+        {
+          "@id": "#hike-025",
+          "@type": "schema:Event",
+          "hikeCode": "EM",
+          "afterward": null,
+          "directions": {
+            "en": "In Albuquerque, follow Indian School Road east past Tramway Boulevard to the end of the road. Meet at the pentagon-shaped parking area at the foot of the Sandia Mountains.",
+            "es": "En Albuquerque, siga por Indian School Road hacia el este, cruce Tramway Boulevard y continúe hasta el final de la calle. Nos reuniremos en el estacionamiento en forma de pentágono al pie de las montañas Sandia."
+          },
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Embudo Trail",
+          "schema:location": {
+            "@type": "schema:Place",
+            "schema:name": "Embudo Canyon Trailhead",
+            "schema:address": {
+              "@type": "schema:PostalAddress",
+              "schema:streetAddress": "14000 Indian School Road NE",
+              "schema:addressLocality": "Albuquerque",
+              "schema:addressRegion": "NM",
+              "schema:postalCode": "87112",
+              "schema:addressCountry": "US"
             },
+            "schema:geo": {
+              "@type": "schema:GeoCoordinates",
+              "schema:latitude": 35.099,
+              "schema:longitude": -106.48006
+            },
+            "placeUrl": "https://www.cabq.gov/parksandrecreation/documents/indianschool.pdf"
+          },
+          "routeOptions": [
             {
               "@type": "hike:HikeOption",
               "optionType": "longer",
               "schema:name": "Longer hike",
-              "distanceMiles": 5,
-              "elevationGainFeet": 600,
+              "distanceMiles": 6.5,
+              "estimatedDuration": "PT3H",
               "shade": {
                 "en": "Partial shade",
                 "es": "Sombra parcial"
               },
-              "estimatedDuration": "PT2H30M",
-              "difficulty": {
-                "en": "Sordof moderate-ish",
-                "es": "Más o menos moderada"
-              },
               "routeDescription": {
-                "en": "Circle trip through Otero Canyon to Air Force boundary, up the hillside, back down Blue Ribbon trail.",
-                "es": "Ruta circular por Otero Canyon hasta el límite de la Base de la Fuerza Aérea, subiendo por la ladera y regresando por el sendero Blue Ribbon."
-              }
+                "en": "A 6.5-mile out-and-back hike on Embudo Trail. Allow 3 hours on foot. Shorter hikes are possible. The Forest Service lists 1,749 feet of elevation gain for the full Embudo Trail (No. 193).",
+                "es": "Caminata de ida y vuelta de 6.5 millas por el sendero Embudo. Calcule 3 horas a pie. Hay opciones más cortas. El Servicio Forestal indica un desnivel positivo de 1,749 pies para el recorrido completo del sendero Embudo (núm. 193)."
+              },
+              "difficulty": {
+                "en": "Difficult",
+                "es": "Difícil"
+              },
+              "elevationGainFeet": 1749
             }
           ],
           "date": "2026-11-14",
-          "startTime": "09:30:00"
+          "startTime": "09:00:00"
         },
         {
           "@id": "#hike-004",
@@ -1699,28 +2053,12 @@
           "hikeCode": "AD",
           "afterward": null,
           "directions": {
-            "en": "Take Central Avenue east past Tramway, look for parking lot on the right-hand side of the road",
-            "es": "Tome Central Avenue hacia el este, pase Tramway Boulevard y busque el estacionamiento al lado derecho de la carretera"
+            "en": "Follow Central Avenue (NM 333) east past Tramway Boulevard toward Carnuel. Look for the Route 66 Open Space parking area just beyond the American Society of Radiologic Technologists building.",
+            "es": "Siga por Central Avenue (NM 333) hacia el este, pase Tramway Boulevard y continúe rumbo a Carnuel. El estacionamiento de Route 66 Open Space está justo después del edificio de la American Society of Radiologic Technologists."
           },
-          "bibleVerse": [
-            {
-              "@type": "hike:BibleGatewayLink",
-              "language": "en",
-              "reference": "John 1:1-4",
-              "verseUrl": "https://www.biblegateway.com/passage/?search=John%201%3A1-4&version=NASB"
-            },
-            {
-              "@type": "hike:BibleGatewayLink",
-              "language": "es",
-              "reference": "Juan 1:1-4",
-              "verseUrl": "https://www.biblegateway.com/passage/?search=John%201%3A1-4&version=RVR1995"
-            }
-          ],
-          "prayer": {
-            "en": "Thank you, Lord. Amen.",
-            "es": "Gracias a Dios. Amén."
-          },
-          "schema:name": "Route 66 Open Space",
+          "bibleVerse": [],
+          "prayer": null,
+          "schema:name": "Route 66 Open Space and Four Hills Loop Trail",
           "schema:location": {
             "@type": "schema:Place",
             "schema:name": "Route 66 Open Space Trailhead",
@@ -1737,47 +2075,22 @@
               "schema:latitude": 35.064311,
               "schema:longitude": -106.48726
             },
-            "placeUrl": "https://www.cabq.gov/parksandrecreation/open-space/lands/tijeras-cultural-corridor"
+            "placeUrl": "https://www.cabq.gov/parksandrecreation/open-space/lands/tijeras-cultural-corridor/tijeras-cultural-corridor"
           },
           "routeOptions": [
-            {
-              "@type": "hike:HikeOption",
-              "optionType": "shorter",
-              "schema:name": "Shorter hike",
-              "distanceMiles": 1.5,
-              "elevationGainFeet": 10,
-              "shade": {
-                "en": "Little shade",
-                "es": "Poca sombra"
-              },
-              "estimatedDuration": "PT1H",
-              "difficulty": {
-                "en": "Kinda easy",
-                "es": "Más o menos fácil"
-              },
-              "routeDescription": {
-                "en": "Out to the beginning of the climb.",
-                "es": "Hasta el inicio de la subida."
-              }
-            },
             {
               "@type": "hike:HikeOption",
               "optionType": "longer",
               "schema:name": "Longer hike",
               "distanceMiles": 3,
-              "elevationGainFeet": 500,
               "shade": {
                 "en": "Little shade",
                 "es": "Poca sombra"
               },
               "estimatedDuration": "PT2H",
-              "difficulty": {
-                "en": "Kinda moderate",
-                "es": "Más o menos moderada"
-              },
               "routeDescription": {
-                "en": "Circle hike up around and back.",
-                "es": "Ruta circular que sube, rodea el área y regresa."
+                "en": "Start at the Route 66 Open Space Trailhead and follow the Four Hills Loop Trail. The hike covers 2.5 to 3 miles in about 2 hours. Shorter hikes are possible.",
+                "es": "Salga del inicio del sendero de Route 66 Open Space y siga el circuito Four Hills Loop Trail. El recorrido es de 2.5 a 3 millas y dura unas 2 horas. Hay opciones más cortas."
               }
             }
           ],
@@ -2490,7 +2803,6 @@
         verse: "Verse",
         bibleVerse: "Bible verse",
         prayer: "Prayer",
-        bonusHike: "Bonus hike!",
         hike: "Hike",
         of: "of",
         unavailable: "Hike information is temporarily unavailable.",
@@ -2540,7 +2852,6 @@
         verse: "Versículo",
         bibleVerse: "Versículo bíblico",
         prayer: "Oración",
-        bonusHike: "¡Caminata adicional!",
         hike: "Caminata",
         of: "de",
         unavailable: "La información de la caminata no está disponible temporalmente.",
@@ -3201,13 +3512,10 @@
       }).format(parsed);
       if (currentLanguage === "es") {
         if (monthlyTotal === 1) return `${translate("hike")} de ${monthYear}`;
-        const bonus = monthlyNumber > 1 ? ` — ${translate("bonusHike")}` : "";
-        return `${translate("hike")} ${monthlyNumber} de ${monthYear}${bonus}`;
+        return `${translate("hike")} ${monthlyNumber} de ${monthYear}`;
       }
       if (monthlyTotal === 1) return `${monthYear} ${translate("hike")}`;
-
-      const bonus = monthlyNumber > 1 ? ` — ${translate("bonusHike")}` : "";
-      return `${monthYear} ${translate("hike")} ${monthlyNumber}${bonus}`;
+      return `${monthYear} ${translate("hike")} ${monthlyNumber}`;
     };
 
     const renderHike = (index) => {
