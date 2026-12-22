@@ -86,6 +86,606 @@
   },
   "@graph": [
     {
+      "@id": "#hike-026",
+      "@type": "schema:Event",
+      "hikeCode": "WR",
+      "carpool": true,
+      "fartherAway": true,
+      "afterward": null,
+      "directions": {
+        "en": "Meet at Second Presbyterian Church in Albuquerque to carpool. From Bernalillo, take US 550 northwest toward Cuba for about 20 miles. About 2 miles before San Ysidro, turn left onto Cabezon Road (CR 906). Keep left at the fork and follow the road 4.4 miles from US 550 to the gravel parking lot.",
+        "es": "Nos reuniremos en Second Presbyterian Church, en Albuquerque, para compartir carros. Desde Bernalillo, tome la US 550 hacia el noroeste rumbo a Cuba por unas 20 millas. Unas 2 millas antes de San Ysidro, gire a la izquierda en Cabezon Road (CR 906). Manténgase a la izquierda en la bifurcación. Desde la US 550 son 4.4 millas hasta el estacionamiento de grava."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "White Ridge Trail",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Second Presbyterian Church",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "812 Edith Blvd NE",
+          "schema:addressLocality": "Albuquerque",
+          "schema:addressRegion": "NM",
+          "schema:postalCode": "87102",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.09018,
+          "schema:longitude": -106.64002
+        },
+        "placeUrl": "https://www.secondpresabq.org/"
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 5.5,
+          "estimatedDuration": "PT3H",
+          "difficulty": {
+            "en": "Moderate",
+            "es": "Moderada"
+          },
+          "shade": {
+            "en": "No shade",
+            "es": "Sin sombra"
+          },
+          "routeDescription": {
+            "en": "A 5.5-mile loop through the colorful desert landscape of White Ridge. Allow at least 3 hours on foot.\n\nGuidebook reference — Hike 47 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Circuito de 5.5 millas por el colorido paisaje desértico de White Ridge. Calcule al menos 3 horas a pie.\n\nReferencia de la guía — Caminata 47 de 60 Hikes Within 60 Miles: Albuquerque."
+          }
+        }
+      ],
+      "date": "2025-01-18",
+      "startTime": "09:00:00"
+    },
+    {
+      "@id": "#hike-027",
+      "@type": "schema:Event",
+      "hikeCode": "PV",
+      "afterward": null,
+      "directions": {
+        "en": "Take I-40 west to exit 149. Follow Atrisco Vista Boulevard north for 5 miles. Turn right onto the access road and continue a quarter mile to the trailhead.",
+        "es": "Tome la I-40 hacia el oeste hasta la salida 149. Siga por Atrisco Vista Boulevard hacia el norte 5 millas. Gire a la derecha en el camino de acceso y avance un cuarto de milla hasta el inicio del sendero."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "Petroglyph Volcanoes",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Volcanoes Day Use Area",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "Atrisco Vista Boulevard NW",
+          "schema:addressLocality": "Albuquerque",
+          "schema:addressRegion": "NM",
+          "schema:addressCountry": "US"
+        },
+        "placeUrl": "https://www.nps.gov/petr/planyourvisit/vol.htm",
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.1306,
+          "schema:longitude": -106.7803
+        }
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 6.3,
+          "estimatedDuration": "PT3H",
+          "difficulty": {
+            "en": "Easy to moderate",
+            "es": "Fácil a moderada"
+          },
+          "shade": {
+            "en": "No shade",
+            "es": "Sin sombra"
+          },
+          "routeDescription": {
+            "en": "A 6.3-mile loop among the volcanic cinder cones. Allow at least 3 hours on foot. Shorter loops are available.\n\nGuidebook reference — Hike 8 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Circuito de 6.3 millas entre los conos volcánicos. Calcule al menos 3 horas a pie. Hay circuitos más cortos.\n\nReferencia de la guía — Caminata 8 de 60 Hikes Within 60 Miles: Albuquerque."
+          }
+        }
+      ],
+      "date": "2025-02-22",
+      "startTime": "09:30:00"
+    },
+    {
+      "@id": "#hike-028",
+      "@type": "schema:Event",
+      "hikeCode": "PL",
+      "afterward": null,
+      "directions": {
+        "en": "From Tramway Boulevard north of the Sandia Tram, turn onto Forest Road 333. Continue past the turnoff for the Juan Tabo Picnic Area and La Luz Trailhead onto the unpaved Forest Road 333D. Look for the Piedra Lisa South parking area on the left.",
+        "es": "Desde Tramway Boulevard, al norte del teleférico de Sandia, tome el camino forestal 333. Pase la desviación al área de picnic Juan Tabo y al sendero La Luz. Continúe por el camino de terracería 333D hasta el estacionamiento de Piedra Lisa Sur, a la izquierda."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "Piedra Lisa Trail",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Piedra Lisa South Trailhead",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "Forest Road 333D",
+          "schema:addressRegion": "NM",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.22281,
+          "schema:longitude": -106.48348
+        },
+        "placeUrl": "https://aschg.org/hike/piedra-lisa-south/"
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 4.2,
+          "estimatedDuration": "PT3H",
+          "difficulty": {
+            "en": "Moderate",
+            "es": "Moderada"
+          },
+          "shade": {
+            "en": "Mostly shaded",
+            "es": "Mayormente con sombra"
+          },
+          "routeDescription": {
+            "en": "A 4.2-mile out-and-back hike on Piedra Lisa Trail. Allow 3 hours on foot. Shorter hikes are possible. Estimated elevation gain: 1,200 ft.\n\nGuidebook reference — Hike 9 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Caminata de ida y vuelta de 4.2 millas por el sendero Piedra Lisa. Calcule 3 horas a pie. Hay opciones más cortas. Desnivel positivo estimado: 1,200 pies.\n\nReferencia de la guía — Caminata 9 de 60 Hikes Within 60 Miles: Albuquerque."
+          },
+          "elevationGainFeet": 1200
+        }
+      ],
+      "date": "2025-03-22",
+      "startTime": "09:30:00"
+    },
+    {
+      "@id": "#hike-029",
+      "@type": "schema:Event",
+      "hikeCode": "LL",
+      "afterward": null,
+      "directions": {
+        "en": "Take Central Avenue or I-40 east to Tramway Boulevard. Head north for about 5 miles and turn right onto Tramway Road NE. Follow the signs to the tram entrance. Park to the left of the tram building near the trailhead.",
+        "es": "Tome Central Avenue o la I-40 hacia el este hasta Tramway Boulevard. Siga hacia el norte unas 5 millas y gire a la derecha en Tramway Road NE. Siga las señales hasta la entrada del teleférico. Estacione a la izquierda del edificio del teleférico, cerca del inicio del sendero."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "La Luz Trail",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Sandia Tram Base Parking Lot",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "30 Tramway Rd NE",
+          "schema:addressLocality": "Albuquerque",
+          "schema:addressRegion": "NM",
+          "schema:postalCode": "87122",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.19146,
+          "schema:longitude": -106.47948
+        },
+        "placeUrl": "https://sandiapeak.com/tram-faqs/"
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 9,
+          "estimatedDuration": "PT6H",
+          "difficulty": {
+            "en": "Strenuous",
+            "es": "Exigente"
+          },
+          "shade": {
+            "en": "Mostly shaded",
+            "es": "Mayormente con sombra"
+          },
+          "routeDescription": {
+            "en": "Hike 9 miles uphill on La Luz Trail and ride the tram back down. Allow at least 6 hours on foot. Estimated elevation gain: 4,000 ft.\n\nGuidebook reference — Hike 6 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Suba 9 millas a pie por el sendero La Luz y baje en teleférico. Calcule al menos 6 horas a pie. Desnivel positivo estimado: 4,000 pies.\n\nReferencia de la guía — Caminata 6 de 60 Hikes Within 60 Miles: Albuquerque."
+          },
+          "elevationGainFeet": 4000
+        }
+      ],
+      "date": "2025-04-05",
+      "startTime": "08:30:00"
+    },
+    {
+      "@id": "#hike-030",
+      "@type": "schema:Event",
+      "hikeCode": "AR",
+      "carpool": true,
+      "afterward": null,
+      "directions": {
+        "en": "Take I-40 east to NM 14 north. Meet at Cabra Coffee in Cedar Crest to carpool. From there, follow NM 14 to NM 536 and continue to the Cienega Spring picnic area.",
+        "es": "Tome la I-40 hacia el este y luego la NM 14 hacia el norte. Nos reuniremos en Cabra Coffee, en Cedar Crest, para compartir carros. Desde ahí, siga por la NM 14 hasta la NM 536 y continúe hasta el área de picnic de Cienega Spring."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "Armijo Trail",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Cabra Coffee",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "12216 NM-14 N",
+          "schema:addressLocality": "Cedar Crest",
+          "schema:addressRegion": "NM",
+          "schema:postalCode": "87008",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.12921131658723,
+          "schema:longitude": -106.36570186529607
+        },
+        "placeUrl": "https://cabracoffee.com"
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 6.5,
+          "estimatedDuration": "PT3H",
+          "difficulty": {
+            "en": "Moderate",
+            "es": "Moderada"
+          },
+          "shade": {
+            "en": "Mostly shaded",
+            "es": "Mayormente con sombra"
+          },
+          "routeDescription": {
+            "en": "A 6.5-mile hike on Armijo Trail. Allow at least 3 hours on foot.\n\nGuidebook reference — Hike 14 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Caminata de 6.5 millas por el sendero Armijo. Calcule al menos 3 horas a pie.\n\nReferencia de la guía — Caminata 14 de 60 Hikes Within 60 Miles: Albuquerque."
+          }
+        }
+      ],
+      "date": "2025-06-14",
+      "startTime": "09:30:00"
+    },
+    {
+      "@id": "#hike-031",
+      "@type": "schema:Event",
+      "hikeCode": "CO",
+      "afterward": null,
+      "directions": {
+        "en": "From downtown Albuquerque, take I-25 north to Alameda. Turn right onto Corrales Road, then left onto Jones Road. Park at the Corrales Recreation Center.",
+        "es": "Desde el centro de Albuquerque, tome la I-25 hacia el norte hasta Alameda. Gire a la derecha en Corrales Road y luego a la izquierda en Jones Road. Estacione en el Corrales Recreation Center."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "Corrales Acequias Walk",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Corrales Recreation Center",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "500 Jones Road",
+          "schema:addressLocality": "Corrales",
+          "schema:addressRegion": "NM",
+          "schema:postalCode": "87048",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.22194,
+          "schema:longitude": -106.62226
+        },
+        "placeUrl": "https://www.corrales-nm.org/333/Fitness-Gym-Information"
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 7.4,
+          "estimatedDuration": "PT4H",
+          "difficulty": {
+            "en": "Easy to moderate",
+            "es": "Fácil a moderada"
+          },
+          "shade": {
+            "en": "Half shaded",
+            "es": "Sombra en la mitad del recorrido"
+          },
+          "routeDescription": {
+            "en": "A 7.4-mile loop along the Corrales acequias. Allow 4 hours on foot. Shorter walks are possible.\n\nGuidebook reference — Hike 4 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Circuito de 7.4 millas por las acequias de Corrales. Calcule 4 horas a pie. Hay opciones más cortas.\n\nReferencia de la guía — Caminata 4 de 60 Hikes Within 60 Miles: Albuquerque."
+          }
+        }
+      ],
+      "date": "2025-07-26",
+      "startTime": "09:30:00"
+    },
+    {
+      "@id": "#hike-032",
+      "@type": "schema:Event",
+      "hikeCode": "PI",
+      "afterward": null,
+      "directions": {
+        "en": "From I-40, take Tramway Boulevard north past Academy Road. Turn right onto Simms Park Road and follow signs to the Elena Gallegos picnic area. The 2025 reminder listed a $2 parking fee. Continue to the Pino Trailhead parking area inside the park.",
+        "es": "Desde la I-40, tome Tramway Boulevard hacia el norte y pase Academy Road. Gire a la derecha en Simms Park Road y siga las señales al área de picnic de Elena Gallegos. El aviso de 2025 indicaba una tarifa de estacionamiento de 2 dólares. Continúe hasta el estacionamiento del sendero Pino dentro del parque."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "Pino Trail",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Pino Trailhead (Elena Gallegos Picnic Area)",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "7100 Tramway Blvd NE",
+          "schema:addressLocality": "Albuquerque",
+          "schema:addressRegion": "NM",
+          "schema:postalCode": "87122",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.1633,
+          "schema:longitude": -106.4703
+        },
+        "placeUrl": "https://www.cabq.gov/parksandrecreation/open-space/lands/elena-gallegos-open-space"
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 9,
+          "estimatedDuration": "PT5H",
+          "difficulty": {
+            "en": "Moderate to strenuous",
+            "es": "Moderada a exigente"
+          },
+          "shade": {
+            "en": "Mostly shaded",
+            "es": "Mayormente con sombra"
+          },
+          "routeDescription": {
+            "en": "A 9-mile out-and-back hike on Pino Trail. Allow at least 5 hours on foot. Shorter hikes are possible. Estimated elevation gain: 2,800 ft.\n\nGuidebook reference — Hike 10 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Caminata de ida y vuelta de 9 millas por el sendero Pino. Calcule al menos 5 horas a pie. Hay opciones más cortas. Desnivel positivo estimado: 2,800 pies.\n\nReferencia de la guía — Caminata 10 de 60 Hikes Within 60 Miles: Albuquerque."
+          },
+          "elevationGainFeet": 2800
+        }
+      ],
+      "date": "2025-08-23",
+      "startTime": "08:30:00"
+    },
+    {
+      "@id": "#hike-033",
+      "@type": "schema:Event",
+      "hikeCode": "MC",
+      "carpool": true,
+      "afterward": null,
+      "directions": {
+        "en": "Meet at East Mountain Library in Tijeras to carpool. Follow NM 337 south for 9 miles, then take Raven Road for 1.6 miles toward the Mars Court trailhead.",
+        "es": "Nos reuniremos en la biblioteca East Mountain, en Tijeras, para compartir carros. Siga por la NM 337 hacia el sur 9 millas y luego por Raven Road 1.6 millas hacia el inicio del sendero en Mars Court."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "David Canyon",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "East Mountain Library",
+        "schema:alternateName": "Tijeras Public Library",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "487 NM-333",
+          "schema:addressLocality": "Tijeras",
+          "schema:addressRegion": "NM",
+          "schema:postalCode": "87059",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.07934,
+          "schema:longitude": -106.38983
+        },
+        "placeUrl": "https://abqlibrary.org/eastmountain"
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 5,
+          "estimatedDuration": "PT3H",
+          "difficulty": {
+            "en": "Easy to moderate",
+            "es": "Fácil a moderada"
+          },
+          "shade": {
+            "en": "Half shaded",
+            "es": "Sombra en la mitad del recorrido"
+          },
+          "routeDescription": {
+            "en": "A 5-mile loop in David Canyon from the Mars Court trailhead. Allow 3 hours on foot.\n\nGuidebook reference — Hike 18 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Circuito de 5 millas por David Canyon desde el inicio del sendero en Mars Court. Calcule 3 horas a pie.\n\nReferencia de la guía — Caminata 18 de 60 Hikes Within 60 Miles: Albuquerque."
+          }
+        }
+      ],
+      "date": "2025-09-13",
+      "startTime": "09:00:00"
+    },
+    {
+      "@id": "#hike-034",
+      "@type": "schema:Event",
+      "hikeCode": "TG",
+      "afterward": null,
+      "directions": {
+        "en": "Take Central Avenue east onto Historic Route 66 (NM 333) toward Carnuel. Turn onto Monticello Drive and follow the brown trail signs to Siempre Verde. Bear right onto Tres Pistolas and continue to the trailhead at the end of the road.",
+        "es": "Siga por Central Avenue hacia el este y continúe por la histórica Ruta 66 (NM 333) rumbo a Carnuel. Gire en Monticello Drive y siga las señales de color café hasta Siempre Verde. Manténgase a la derecha para tomar Tres Pistolas y siga hasta el inicio del sendero al final del camino."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "Three Gun Trail",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Three Gun Trailhead",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "End of Tres Pistolas",
+          "schema:addressLocality": "Carnuel",
+          "schema:addressRegion": "NM",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.076283,
+          "schema:longitude": -106.444133
+        },
+        "placeUrl": "https://aschg.org/hike/three-gun-spring/"
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 5,
+          "estimatedDuration": "PT3H15M",
+          "difficulty": {
+            "en": "Moderate",
+            "es": "Moderada"
+          },
+          "shade": {
+            "en": "Little shade",
+            "es": "Poca sombra"
+          },
+          "routeDescription": {
+            "en": "Follow Three Gun Trail for 2.5 miles and return the same way, for a 5-mile out-and-back hike.",
+            "es": "Siga Three Gun Trail durante 2.5 millas y regrese por el mismo camino para completar 5 millas de ida y vuelta."
+          },
+          "elevationGainFeet": 1500
+        }
+      ],
+      "date": "2025-10-25",
+      "startTime": "09:00:00"
+    },
+    {
+      "@id": "#hike-035",
+      "@type": "schema:Event",
+      "hikeCode": "CH",
+      "carpool": true,
+      "afterward": null,
+      "directions": {
+        "en": "Meet at Cabra Coffee in Cedar Crest to carpool. Follow NM 14 north to Cerrillos and continue to Cerrillos Hills State Park.",
+        "es": "Nos reuniremos en Cabra Coffee, en Cedar Crest, para compartir carros. Siga por la NM 14 hacia el norte hasta Cerrillos y continúe hasta el parque estatal Cerrillos Hills."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "Cerrillos Hills State Park",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Cabra Coffee",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "12216 NM-14 N",
+          "schema:addressLocality": "Cedar Crest",
+          "schema:addressRegion": "NM",
+          "schema:postalCode": "87008",
+          "schema:addressCountry": "US"
+        },
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 35.12921131658723,
+          "schema:longitude": -106.36570186529607
+        },
+        "placeUrl": "https://cabracoffee.com"
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 5,
+          "estimatedDuration": "PT3H",
+          "difficulty": {
+            "en": "Moderate",
+            "es": "Moderada"
+          },
+          "shade": {
+            "en": "No shade",
+            "es": "Sin sombra"
+          },
+          "routeDescription": {
+            "en": "A 5-mile loop in Cerrillos Hills State Park. Allow at least 3 hours on foot.\n\nGuidebook reference — Hike 26 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Circuito de 5 millas en el parque estatal Cerrillos Hills. Calcule al menos 3 horas a pie.\n\nReferencia de la guía — Caminata 26 de 60 Hikes Within 60 Miles: Albuquerque."
+          }
+        }
+      ],
+      "date": "2025-11-08",
+      "startTime": "09:00:00"
+    },
+    {
+      "@id": "#hike-036",
+      "@type": "schema:Event",
+      "hikeCode": "VO",
+      "afterward": null,
+      "directions": {
+        "en": "Take I-25 south to exit 220. Follow Rio Bravo Boulevard west for 1.1 miles to Second Street. Turn south and continue 3.1 miles to the refuge. Enter the refuge at 7851 2nd Street SW and follow the signs to visitor center parking.",
+        "es": "Tome la I-25 hacia el sur hasta la salida 220. Siga por Rio Bravo Boulevard hacia el oeste 1.1 millas hasta Second Street. Gire hacia el sur y continúe 3.1 millas hasta el refugio. Entre al refugio por el 7851 de 2nd Street SW y siga las señales hacia el estacionamiento del centro de visitantes."
+      },
+      "bibleVerse": [],
+      "prayer": null,
+      "schema:name": "Valle de Oro National Wildlife Refuge",
+      "schema:location": {
+        "@type": "schema:Place",
+        "schema:name": "Valle de Oro National Wildlife Refuge Visitor Center",
+        "schema:address": {
+          "@type": "schema:PostalAddress",
+          "schema:streetAddress": "7851 2nd Street SW",
+          "schema:addressLocality": "Albuquerque",
+          "schema:addressRegion": "NM",
+          "schema:addressCountry": "US",
+          "schema:postalCode": "87105"
+        },
+        "placeUrl": "https://www.fws.gov/locations/valle-de-oro-national-wildlife-refuge",
+        "schema:geo": {
+          "@type": "schema:GeoCoordinates",
+          "schema:latitude": 34.9804,
+          "schema:longitude": -106.671
+        }
+      },
+      "routeOptions": [
+        {
+          "@type": "hike:HikeOption",
+          "optionType": "longer",
+          "schema:name": "Longer hike",
+          "distanceMiles": 2.5,
+          "estimatedDuration": "PT1H",
+          "difficulty": {
+            "en": "Easy",
+            "es": "Fácil"
+          },
+          "shade": {
+            "en": "Mostly shaded",
+            "es": "Mayormente con sombra"
+          },
+          "routeDescription": {
+            "en": "A 2.5-mile loop through the refuge. Allow at least 1 hour on foot.\n\nGuidebook reference — Hike 13 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Circuito de 2.5 millas por el refugio. Calcule al menos una hora a pie.\n\nReferencia de la guía — Caminata 13 de 60 Hikes Within 60 Miles: Albuquerque."
+          }
+        }
+      ],
+      "date": "2025-12-13",
+      "startTime": "09:30:00"
+    },
+    {
       "@id": "#hike-017",
       "@type": "schema:Event",
       "hikeCode": "AE",
