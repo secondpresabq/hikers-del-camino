@@ -122,7 +122,7 @@
           "@type": "hike:HikeOption",
           "optionType": "longer",
           "schema:name": "Longer hike",
-          "distanceMiles": 5.5,
+          "distanceMiles": 8,
           "estimatedDuration": "PT3H",
           "difficulty": {
             "en": "Moderate",
@@ -133,8 +133,8 @@
             "es": "Sin sombra"
           },
           "routeDescription": {
-            "en": "A 5.5-mile loop through the colorful desert landscape of White Ridge. Allow at least 3 hours on foot.\n\nGuidebook reference — Hike 47 in 60 Hikes Within 60 Miles: Albuquerque.",
-            "es": "Circuito de 5.5 millas por el colorido paisaje desértico de White Ridge. Calcule al menos 3 horas a pie.\n\nReferencia de la guía — Caminata 47 de 60 Hikes Within 60 Miles: Albuquerque."
+            "en": "We hiked about 8 miles on a loop through the colorful desert landscape of White Ridge. Allow at least 3 hours on foot.\n\nGuidebook reference — Hike 47 in 60 Hikes Within 60 Miles: Albuquerque.",
+            "es": "Recorrimos un circuito de unas 8 millas por el colorido paisaje desértico de White Ridge. Calcule al menos 3 horas a pie.\n\nReferencia de la guía — Caminata 47 de 60 Hikes Within 60 Miles: Albuquerque."
           }
         }
       ],
